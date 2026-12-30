@@ -18,32 +18,31 @@ export function QrisCard({ amount }: QrisCardProps) {
 
   return (
     <TiltedCard maxTilt={5}>
-      <div className="rounded-[24px] border border-[#D5DFEE] bg-white p-5 shadow-md">
-        <div className="flex items-center justify-between border-b border-[#E5ECF7] pb-3.5">
-          <div>
+      <div className="rounded-[24px] border border-[#D5DFEE] bg-white p-4 shadow-md sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5ECF7] pb-3.5">
+          <div className="min-w-0">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF2FF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#1652D8]">
               <QrCode className="h-3.5 w-3.5" />
               QRIS RESMI
             </div>
-            <h3 className="mt-1 font-display text-lg font-extrabold text-[#0B2358]">
+            <h3 className="mt-1 font-display text-base font-extrabold text-[#0B2358] sm:text-lg">
               GAGASIN.AJA EDUKASI
             </h3>
-            <p className="text-xs text-[#52627A]">NMID: ID1026008962636 · A01</p>
+            <p className="text-[11px] text-[#52627A] sm:text-xs">NMID: ID1026008962636 · A01</p>
           </div>
-          <div className="rounded-xl bg-[#0B2358] px-3 py-1.5 text-right text-white">
+          <div className="shrink-0 rounded-xl bg-[#0B2358] px-3 py-1.5 text-right text-white">
             <div className="text-[10px] font-bold tracking-wider text-[#F5B71A] uppercase">
               Nominal Bayar
             </div>
-            <div className="font-display text-base font-extrabold">{formatIDR(amount)}</div>
+            <div className="font-display text-sm font-extrabold sm:text-base">{formatIDR(amount)}</div>
           </div>
         </div>
 
         {/* Crisp deterministic QRIS graphic */}
-        <div className="my-4 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#C5D3EA] bg-[#FAF8F3] p-4">
-          <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-[#D5DFEE]">
+        <div className="my-4 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#C5D3EA] bg-[#FAF8F3] p-3.5 sm:p-4">
+          <div className="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-[#D5DFEE] sm:p-3.5">
             <svg
-              width="176"
-              height="176"
+              className="h-40 w-40 sm:h-44 sm:w-44"
               viewBox="0 0 176 176"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -97,15 +96,15 @@ export function QrisCard({ amount }: QrisCardProps) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B7A6B]">
-            <ShieldCheck className="h-4 w-4" />
+            <ShieldCheck className="h-4 w-4 shrink-0" />
             Tanpa sistem kasir • Validasi ACC Admin
           </div>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D5DFEE] bg-[#F2F5FA] px-3 py-1.5 text-xs font-bold text-[#0B2358] transition hover:bg-[#EBF2FF] hover:text-[#1652D8] cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#D5DFEE] bg-[#F2F5FA] px-3 py-2 text-xs font-bold text-[#0B2358] transition hover:bg-[#EBF2FF] hover:text-[#1652D8] cursor-pointer sm:w-auto sm:py-1.5"
           >
             {copied ? <Check className="h-3.5 w-3.5 text-[#0B7A6B]" /> : <Copy className="h-3.5 w-3.5" />}
             {copied ? 'Nominal Disalin!' : 'Salin Nominal'}

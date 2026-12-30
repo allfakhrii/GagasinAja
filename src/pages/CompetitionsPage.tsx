@@ -73,15 +73,15 @@ export function CompetitionsPage() {
     >
       <div className="space-y-6">
         {/* Filter Toolbar */}
-        <div className="flex flex-col gap-3 rounded-[22px] border border-[#D5DFEE] bg-white p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <div className="relative min-w-60 flex-1">
+        <div className="flex flex-col gap-3 rounded-[22px] border border-[#D5DFEE] bg-white p-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-4">
+          <div className="relative w-full sm:min-w-60 sm:flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#52627A]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari judul lomba, penyelenggara, atau tema..."
-              className="w-full rounded-xl border border-[#D5DFEE] bg-[#FAF8F3] py-2.5 pr-4 pl-10 text-sm focus:border-[#2563EB] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#D5DFEE] bg-[#FAF8F3] py-2.5 pr-4 pl-10 text-base focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -97,12 +97,12 @@ export function CompetitionsPage() {
             ]}
           />
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setFreeOnly((v) => !v)}
               className={cn(
-                'rounded-xl border px-3.5 py-2.5 text-xs font-extrabold transition cursor-pointer',
+                'flex-1 rounded-xl border px-3.5 py-2.5 text-xs font-extrabold transition cursor-pointer sm:flex-none',
                 freeOnly
                   ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
                   : 'border-[#D5DFEE] bg-[#FAF8F3] text-[#0B2358]'
@@ -115,7 +115,7 @@ export function CompetitionsPage() {
               <button
                 type="button"
                 onClick={() => setShowAdd((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1652D8] cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1652D8] cursor-pointer sm:flex-none"
               >
                 {showAdd ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                 {showAdd ? 'Tutup Form' : 'Tambah Lomba'}
@@ -276,7 +276,7 @@ export function CompetitionsPage() {
                   <p className="mt-2 text-sm text-[#52627A]">{comp.description}</p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#E6EEF9] pt-3 text-xs">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6EEF9] pt-3 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-bold text-[#0B2358]">
                     <Award className="h-4 w-4 text-[#F59E0B]" />
                     Deadline: {comp.deadline}

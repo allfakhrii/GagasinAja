@@ -159,10 +159,10 @@ export function LandingPage() {
       <DynamicIslandNav selectedPackageCount={selectedPackages.length} />
 
       {/* HERO SECTION WITH ORGANIC POSTER BLOBS & INTERACTIVE GAGA MASCOT */}
-      <section className="relative flex min-h-screen flex-col justify-center overflow-hidden pt-24 pb-14 sm:pt-28 lg:h-screen lg:pt-20 lg:pb-12">
+      <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-20 pb-12 sm:pt-28 lg:h-screen lg:pt-20 lg:pb-12">
         {/* Organic Poster Corner Blobs */}
         <svg
-          className="pointer-events-none absolute -top-4 -left-6 h-44 w-44 opacity-90 sm:h-60 sm:w-60"
+          className="pointer-events-none absolute -top-4 -left-6 h-28 w-28 opacity-75 sm:h-52 sm:w-52 sm:opacity-90 lg:h-60 lg:w-60"
           viewBox="0 0 240 220"
           fill="none"
           aria-hidden="true"
@@ -173,7 +173,7 @@ export function LandingPage() {
           />
         </svg>
         <svg
-          className="pointer-events-none absolute -top-2 right-0 h-28 w-52 opacity-95 sm:h-36 sm:w-72"
+          className="pointer-events-none absolute -top-2 right-0 h-20 w-36 opacity-80 sm:h-32 sm:w-64 sm:opacity-95 lg:h-36 lg:w-72"
           viewBox="0 0 260 130"
           fill="none"
           aria-hidden="true"
@@ -190,7 +190,7 @@ export function LandingPage() {
           />
         </svg>
         <svg
-          className="pointer-events-none absolute bottom-0 left-0 h-44 w-52 opacity-80"
+          className="pointer-events-none absolute bottom-0 left-0 h-28 w-36 opacity-60 sm:h-44 sm:w-52 sm:opacity-80"
           viewBox="0 0 260 220"
           fill="none"
           aria-hidden="true"
@@ -201,7 +201,7 @@ export function LandingPage() {
           />
         </svg>
         <svg
-          className="pointer-events-none absolute right-0 bottom-0 h-48 w-56 opacity-90"
+          className="pointer-events-none absolute right-0 bottom-0 h-32 w-36 opacity-65 sm:h-48 sm:w-56 sm:opacity-90"
           viewBox="0 0 280 230"
           fill="none"
           aria-hidden="true"
@@ -219,23 +219,23 @@ export function LandingPage() {
           />
         </svg>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="inline-flex items-center gap-2 rounded-full border border-[#D5DFEE] bg-white px-4 py-1.5 shadow-xs"
+                className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#D5DFEE] bg-white/95 px-3.5 py-1.5 shadow-xs sm:rounded-full sm:px-4"
               >
-                <Sparkles className="h-4 w-4 text-[#F59E0B]" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F59E0B] sm:h-4 sm:w-4" />
                 <ShinyText
                   text="PELATIHAN BONGKAR STRATEGI ESAI JUARA NASIONAL–INTERNASIONAL"
-                  className="text-[11px] tracking-wide sm:text-xs"
+                  className="text-[10px] leading-snug tracking-wide sm:text-xs"
                 />
               </motion.div>
 
-              <h1 className="mt-5 font-display text-4xl leading-[1.08] font-black tracking-tight text-[#0B2358] sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="mt-4 font-display text-[2rem] leading-[1.08] font-black tracking-tight text-[#0B2358] sm:mt-5 sm:text-5xl lg:text-[3.5rem]">
                 <BlurText
                   text="Dari Gagasan Biasa Menjadi Karya Pemenang."
                   highlightWords={['Gagasan', 'Pemenang']}
@@ -247,7 +247,7 @@ export function LandingPage() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35 }}
-                className="mt-5 max-w-2xl text-base leading-relaxed text-[#43536B] sm:text-lg"
+                className="mt-4 max-w-2xl text-sm leading-relaxed text-[#43536B] sm:mt-5 sm:text-lg"
               >
                 Platform LMS &amp; pendampingan lomba esai ilmiah dari nol untuk{' '}
                 <strong className="text-[#0B2358]">Pelajar (SMA/SMK/MA)</strong> dan{' '}
@@ -260,34 +260,36 @@ export function LandingPage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.45 }}
-                className="mt-7 flex flex-wrap items-center gap-3.5"
+                className="mt-6 grid grid-cols-1 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5"
               >
-                <Magnet>
+                <Magnet className="w-full sm:w-auto">
                   <a
                     href="#paket-layanan"
-                    className="inline-flex items-center gap-2 rounded-2xl bg-[#2563EB] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-600/25 transition hover:bg-[#1652D8]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#2563EB] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-600/25 transition hover:bg-[#1652D8] sm:w-auto"
                   >
                     Pilih Paket Layanan
                     <ArrowRight className="h-4 w-4" />
                   </a>
                 </Magnet>
 
-                <Magnet strength={0.18}>
-                  <Link
-                    to={currentUser ? '/dashboard' : '/login'}
-                    className="inline-flex items-center gap-2 rounded-2xl border-2 border-[#0B2358] bg-white px-6 py-3 text-sm font-extrabold text-[#0B2358] transition hover:bg-[#0B2358] hover:text-white"
-                  >
-                    {currentUser ? 'Masuk ke Ruang LMS' : 'Coba Demo LMS'}
-                  </Link>
-                </Magnet>
+                <div className="grid grid-cols-2 gap-2.5 sm:contents">
+                  <Magnet strength={0.18} className="w-full sm:w-auto">
+                    <Link
+                      to={currentUser ? '/dashboard' : '/login'}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#0B2358] bg-white px-4 py-3 text-xs font-extrabold text-[#0B2358] transition hover:bg-[#0B2358] hover:text-white sm:w-auto sm:px-6 sm:text-sm"
+                    >
+                      {currentUser ? 'Ruang LMS' : 'Coba Demo LMS'}
+                    </Link>
+                  </Magnet>
 
-                <a
-                  href="#free-workshop"
-                  className="inline-flex items-center gap-1.5 rounded-2xl bg-[#FEF3C7] px-4 py-3 text-sm font-extrabold text-[#92400E] transition hover:bg-[#FDE68A]"
-                >
-                  <Gift className="h-4 w-4" />
-                  Pelatihan Gratis
-                </a>
+                  <a
+                    href="#free-workshop"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[#FEF3C7] px-4 py-3 text-xs font-extrabold text-[#92400E] transition hover:bg-[#FDE68A] sm:w-auto sm:text-sm"
+                  >
+                    <Gift className="h-4 w-4 shrink-0" />
+                    Pelatihan Gratis
+                  </a>
+                </div>
               </motion.div>
 
               {/* Animated Metrics */}
@@ -295,25 +297,25 @@ export function LandingPage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.55 }}
-                className="mt-9 grid max-w-xl grid-cols-3 gap-4 border-t border-[#D5DFEE] pt-6"
+                className="mt-7 grid max-w-xl grid-cols-3 gap-2.5 border-t border-[#D5DFEE] pt-5 sm:mt-9 sm:gap-4 sm:pt-6"
               >
                 <div>
-                  <div className="font-display text-2xl font-black text-[#2563EB] sm:text-3xl">
+                  <div className="font-display text-xl font-black text-[#2563EB] sm:text-3xl">
                     <CountUp to={120} suffix="+" />
                   </div>
-                  <div className="text-xs font-semibold text-[#52627A]">Finalis &amp; Juara Esai</div>
+                  <div className="text-[11px] font-semibold text-[#52627A] sm:text-xs">Finalis &amp; Juara Esai</div>
                 </div>
                 <div>
-                  <div className="font-display text-2xl font-black text-[#0B7A6B] sm:text-3xl">
+                  <div className="font-display text-xl font-black text-[#0B7A6B] sm:text-3xl">
                     Rp<CountUp to={20} suffix="rb" />
                   </div>
-                  <div className="text-xs font-semibold text-[#52627A]">Mulai Paket Layanan</div>
+                  <div className="text-[11px] font-semibold text-[#52627A] sm:text-xs">Mulai Paket Layanan</div>
                 </div>
                 <div>
-                  <div className="font-display text-2xl font-black text-[#F59E0B] sm:text-3xl">
+                  <div className="font-display text-xl font-black text-[#F59E0B] sm:text-3xl">
                     <CountUp to={100} suffix="%" />
                   </div>
-                  <div className="text-xs font-semibold text-[#52627A]">Terpusat di LMS</div>
+                  <div className="text-[11px] font-semibold text-[#52627A] sm:text-xs">Terpusat di LMS</div>
                 </div>
               </motion.div>
             </div>
@@ -345,14 +347,14 @@ export function LandingPage() {
       </section>
 
       {/* SECTION 4 NILAI GAGA */}
-      <section id="nilai-gaga" className="scroll-mt-20 border-y border-[#D5DFEE] bg-white py-18">
+      <section id="nilai-gaga" className="scroll-mt-20 border-y border-[#D5DFEE] bg-white py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF2FF] px-3 py-1 text-xs font-extrabold text-[#1652D8]">
                 FILOSOFI PENDAMPINGAN
               </span>
-              <h2 className="mt-2 font-display text-3xl font-black text-[#0B2358] sm:text-4xl">
+              <h2 className="mt-2 font-display text-2xl font-black text-[#0B2358] sm:text-4xl">
                 4 Nilai Gaga Menuju Esai Juara
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-[#52627A] sm:text-base">
@@ -367,14 +369,14 @@ export function LandingPage() {
                   title: 'Ekspresi, Aktivitas & Konsep Merchandise Maskot GAGA',
                 })
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-[#D5DFEE] bg-[#FAF8F3] px-4 py-2.5 text-xs font-extrabold text-[#0B2358] transition hover:border-[#2563EB] hover:text-[#2563EB] cursor-pointer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#D5DFEE] bg-[#FAF8F3] px-4 py-2.5 text-xs font-extrabold text-[#0B2358] transition hover:border-[#2563EB] hover:text-[#2563EB] cursor-pointer sm:w-auto"
             >
               <Sparkles className="h-4 w-4 text-[#F59E0B]" />
               Galeri Maskot &amp; Merch Gaga
             </button>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {FOUR_VALUES.map((val, idx) => {
               const Icon = val.icon;
               return (
@@ -385,7 +387,7 @@ export function LandingPage() {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ delay: idx * 0.08 }}
                 >
-                  <SpotlightCard spotlightColor={val.spotlight} className="h-full p-6 hover:-translate-y-1 hover:shadow-md">
+                  <SpotlightCard spotlightColor={val.spotlight} className="h-full p-5 hover:-translate-y-1 hover:shadow-md sm:p-6">
                     <div className="flex items-center justify-between">
                       <div className={cn('flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-sm', val.color)}>
                         <Icon className="h-6 w-6" />
@@ -406,13 +408,13 @@ export function LandingPage() {
       </section>
 
       {/* SECTION PAKET LAYANAN & KALKULATOR MULTI-PAKET */}
-      <section id="paket-layanan" className="scroll-mt-20 py-20">
+      <section id="paket-layanan" className="scroll-mt-20 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-6 py-2 font-display text-sm font-black tracking-wide text-white shadow-md shadow-blue-600/20 sm:text-base">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-5 py-1.5 font-display text-xs font-black tracking-wide text-white shadow-md shadow-blue-600/20 sm:px-6 sm:py-2 sm:text-base">
               PAKET LAYANAN GAGASIN.AJA
             </div>
-            <h2 className="mt-4 font-display text-3xl font-black text-[#0B2358] sm:text-4xl">
+            <h2 className="mt-3.5 font-display text-2xl font-black text-[#0B2358] sm:mt-4 sm:text-4xl">
               Pilih Pendampingan Sesuai Kebutuhanmu
             </h2>
             <p className="mt-2 text-sm text-[#52627A] sm:text-base">
@@ -433,12 +435,12 @@ export function LandingPage() {
             </button>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="mt-9 grid gap-5 sm:mt-12 sm:gap-6 lg:grid-cols-3">
             {/* 01 PROOFREADING */}
             <SpotlightCard
               spotlightColor="rgba(37, 99, 235, 0.14)"
               className={cn(
-                'flex flex-col justify-between p-6 transition-all',
+                'flex flex-col justify-between p-4 transition-all sm:p-6',
                 selectedPackages.includes('PROOFREADING') && 'border-[#2563EB] ring-2 ring-[#2563EB]/25 shadow-lg'
               )}
             >
@@ -550,7 +552,7 @@ export function LandingPage() {
             <SpotlightCard
               spotlightColor="rgba(245, 158, 11, 0.16)"
               className={cn(
-                'flex flex-col justify-between p-6 transition-all',
+                'flex flex-col justify-between p-4 transition-all sm:p-6',
                 selectedPackages.includes('REGULER_BATCH') && 'border-[#F59E0B] ring-2 ring-[#F59E0B]/30 shadow-lg'
               )}
             >
@@ -624,7 +626,7 @@ export function LandingPage() {
             <SpotlightCard
               spotlightColor="rgba(20, 184, 166, 0.16)"
               className={cn(
-                'flex flex-col justify-between p-6 transition-all',
+                'flex flex-col justify-between p-4 transition-all sm:p-6',
                 selectedPackages.includes('ONE_ON_ONE') && 'border-[#14B8A6] ring-2 ring-[#14B8A6]/30 shadow-lg'
               )}
             >
@@ -649,27 +651,27 @@ export function LandingPage() {
                     type="button"
                     onClick={() => setOneOnOneMode('INDIVIDU')}
                     className={cn(
-                      'rounded-2xl border-2 p-3 text-left transition cursor-pointer',
+                      'rounded-2xl border-2 p-2.5 text-left transition cursor-pointer sm:p-3',
                       oneOnOneMode === 'INDIVIDU'
                         ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-sm'
                         : 'border-[#D5DFEE] bg-[#FAF8F3] text-[#0B2358] hover:border-[#2563EB]'
                     )}
                   >
-                    <div className="text-[11px] font-bold opacity-85">INDIVIDU</div>
-                    <div className="font-display text-xl font-black">Rp65.000</div>
+                    <div className="text-[10px] font-bold opacity-85 sm:text-[11px]">INDIVIDU</div>
+                    <div className="font-display text-lg font-black sm:text-xl">Rp65.000</div>
                   </button>
                   <button
                     type="button"
                     onClick={() => setOneOnOneMode('TIM')}
                     className={cn(
-                      'rounded-2xl border-2 p-3 text-left transition cursor-pointer',
+                      'rounded-2xl border-2 p-2.5 text-left transition cursor-pointer sm:p-3',
                       oneOnOneMode === 'TIM'
                         ? 'border-[#0B7A6B] bg-[#0B7A6B] text-white shadow-sm'
                         : 'border-[#D5DFEE] bg-[#FAF8F3] text-[#0B2358] hover:border-[#0B7A6B]'
                     )}
                   >
-                    <div className="text-[11px] font-bold opacity-85">TIM (2–3 ORANG)</div>
-                    <div className="font-display text-xl font-black">Rp80.000</div>
+                    <div className="text-[10px] font-bold opacity-85 sm:text-[11px]">TIM (2–3 ORANG)</div>
+                    <div className="font-display text-lg font-black sm:text-xl">Rp80.000</div>
                   </button>
                 </div>
 
@@ -718,45 +720,45 @@ export function LandingPage() {
           {/* STICKY / DOCKED MULTI-PAKET SUMMARY BAR */}
           <motion.div
             layout
-            className="mt-8 rounded-[26px] border border-[#0B2358]/10 bg-[#0B2358] p-5 text-white shadow-2xl shadow-blue-950/20 sm:p-6"
+            className="mt-7 rounded-[24px] border border-[#0B2358]/10 bg-[#0B2358] p-4 text-white shadow-2xl shadow-blue-950/20 sm:mt-8 sm:rounded-[26px] sm:p-6"
           >
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-5">
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 text-xs font-extrabold tracking-wider text-[#F5B71A] uppercase">
-                  <QrCode className="h-4 w-4" />
+                <div className="flex items-center gap-2 text-[11px] font-extrabold tracking-wider text-[#F5B71A] uppercase sm:text-xs">
+                  <QrCode className="h-4 w-4 shrink-0" />
                   Ringkasan Multi-Paket (Bayar QRIS • ACC Admin)
                 </div>
                 {calc.items.length > 0 ? (
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="mt-2 flex flex-wrap gap-1.5 sm:gap-2">
                     {calc.items.map((it) => (
                       <span
                         key={it.packageCode}
-                        className="rounded-xl bg-white/12 px-3 py-1 text-xs font-bold text-white"
+                        className="rounded-xl bg-white/12 px-2.5 py-1 text-[11px] font-bold text-white sm:px-3 sm:text-xs"
                       >
                         {it.packageLabel} • {formatIDR(it.subtotal)}
                       </span>
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-1.5 text-sm text-blue-200">
+                  <p className="mt-1.5 text-xs text-blue-200 sm:text-sm">
                     Belum ada paket dipilih. Centang minimal 1 paket di atas untuk melihat estimasi biaya.
                   </p>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="relative">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <div className="relative w-full sm:w-48">
                   <Tag className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-blue-300" />
                   <input
                     type="text"
                     value={promoCode}
                     onChange={(e) => setPromoCode(e.target.value)}
                     placeholder="Kode promo: PEJUANG10"
-                    className="w-48 rounded-xl border border-white/20 bg-white/10 py-2.5 pr-3 pl-9 text-xs font-bold text-white placeholder:text-blue-200/70 focus:border-[#F5B71A] focus:outline-none"
+                    className="w-full rounded-xl border border-white/20 bg-white/10 py-2.5 pr-3 pl-9 text-sm font-bold text-white placeholder:text-blue-200/70 focus:border-[#F5B71A] focus:outline-none sm:text-xs"
                   />
                 </div>
 
-                <div className="rounded-xl bg-white/10 px-4 py-2 text-right">
+                <div className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-2.5 sm:block sm:py-2 sm:text-right">
                   <div className="text-[11px] font-semibold text-blue-200">
                     {calc.promoNote ? calc.promoNote : 'Total Estimasi QRIS'}
                   </div>
@@ -766,17 +768,17 @@ export function LandingPage() {
                         {formatIDR(calc.grossTotal)}
                       </span>
                     )}
-                    <span className="font-display text-2xl font-black text-[#F5B71A]">
+                    <span className="font-display text-xl font-black text-[#F5B71A] sm:text-2xl">
                       {formatIDR(calc.finalTotal)}
                     </span>
                   </div>
                 </div>
 
-                <Magnet strength={0.2}>
+                <Magnet strength={0.2} className="w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={handleProceedCheckout}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-[#F5B71A] px-6 py-3.5 text-sm font-black text-[#0B2358] shadow-md transition hover:bg-[#eab015] cursor-pointer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F5B71A] px-6 py-3.5 text-sm font-black text-[#0B2358] shadow-md transition hover:bg-[#eab015] cursor-pointer sm:w-auto"
                   >
                     Lanjut Bayar QRIS
                     <ArrowRight className="h-4 w-4" />
@@ -795,24 +797,24 @@ export function LandingPage() {
             {/* Free Pelatihan */}
             <SpotlightCard
               spotlightColor="rgba(37, 99, 235, 0.16)"
-              className="border-[#2563EB]/25 bg-gradient-to-br from-[#EBF2FF] via-white to-[#FAF8F3] p-7"
+              className="border-[#2563EB]/25 bg-gradient-to-br from-[#EBF2FF] via-white to-[#FAF8F3] p-5 sm:p-7"
             >
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-3 py-1 text-xs font-extrabold text-white">
                 <Gift className="h-3.5 w-3.5" />
                 FREE PELATIHAN ESAI JUARA
               </span>
-              <h3 className="mt-3 font-display text-2xl font-black text-[#0B2358]">
+              <h3 className="mt-3 font-display text-xl font-black text-[#0B2358] sm:text-2xl">
                 Dari Ide Biasa Menjadi Karya Pemenang
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#43536B]">
                 Masih bingung mulai dari mana? Ikuti sesi workshop online gratis Gagasin.Aja via Zoom — cocok untuk pelajar &amp; mahasiswa pemula yang ingin memahami formula esai juara.
               </p>
-              <div className="mt-5 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
                 <a
                   href={buildWhatsappLink('Halo Kak! Saya mau daftar FREE Pelatihan Esai Juara Gagasin.Aja.')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#1652D8]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#1652D8] sm:w-auto"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Daftar Free Workshop via WA
@@ -821,7 +823,7 @@ export function LandingPage() {
                   href={BRAND_CONTACTS.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#D5DFEE] bg-white px-4 py-2.5 text-xs font-extrabold text-[#0B2358] transition hover:border-[#2563EB]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#D5DFEE] bg-white px-4 py-2.5 text-xs font-extrabold text-[#0B2358] transition hover:border-[#2563EB] sm:w-auto"
                 >
                   <Instagram className="h-4 w-4 text-[#F43F5E]" />
                   Pantau Jadwal di @gagasinaja
@@ -832,13 +834,13 @@ export function LandingPage() {
             {/* Cara Dapatkan Diskon */}
             <SpotlightCard
               spotlightColor="rgba(244, 63, 94, 0.14)"
-              className="border-[#F59E0B]/30 bg-gradient-to-br from-[#FEF3C7]/60 via-white to-rose-50/40 p-7"
+              className="border-[#F59E0B]/30 bg-gradient-to-br from-[#FEF3C7]/60 via-white to-rose-50/40 p-5 sm:p-7"
             >
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F43F5E] px-3 py-1 text-xs font-extrabold text-white">
                 <Sparkles className="h-3.5 w-3.5" />
                 PROMO PEJUANG ESAI
               </span>
-              <h3 className="mt-3 font-display text-2xl font-black text-[#0B2358]">
+              <h3 className="mt-3 font-display text-xl font-black text-[#0B2358] sm:text-2xl">
                 Cara Dapatkan Diskon Layanan
               </h3>
               <ol className="mt-3 space-y-1.5 text-sm font-semibold text-[#43536B]">
@@ -868,14 +870,14 @@ export function LandingPage() {
       </section>
 
       {/* ALUR LANGGANAN QRIS -> ACC ADMIN -> LMS */}
-      <section id="alur-pendaftaran" className="scroll-mt-20 border-y border-[#D5DFEE] bg-white py-18">
+      <section id="alur-pendaftaran" className="scroll-mt-20 border-y border-[#D5DFEE] bg-white py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F7F4] px-3 py-1 text-xs font-extrabold text-[#0B7A6B]">
               <ShieldCheck className="h-3.5 w-3.5" />
               ALUR LANGGANAN &amp; PAYMENT GATE
             </span>
-            <h2 className="mt-2 font-display text-3xl font-black text-[#0B2358] sm:text-4xl">
+            <h2 className="mt-2 font-display text-2xl font-black text-[#0B2358] sm:text-4xl">
               4 Langkah Mudah Mengaktifkan LMS
             </h2>
             <p className="mt-2 text-sm text-[#52627A] sm:text-base">
@@ -940,7 +942,7 @@ export function LandingPage() {
       </section>
 
       {/* RADAR INFO LOMBA */}
-      <section id="radar-lomba" className="scroll-mt-20 py-18">
+      <section id="radar-lomba" className="scroll-mt-20 py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
@@ -948,29 +950,31 @@ export function LandingPage() {
                 <Award className="h-3.5 w-3.5" />
                 RADAR INFO LOMBA ESAI
               </span>
-              <h2 className="mt-2 font-display text-3xl font-black text-[#0B2358] sm:text-4xl">
+              <h2 className="mt-2 font-display text-2xl font-black text-[#0B2358] sm:text-4xl">
                 Peluang Kompetisi Terbaru
               </h2>
               <p className="mt-1.5 text-sm text-[#52627A]">
                 Temukan lomba nasional &amp; internasional yang bisa kamu targetkan bersama mentor.
               </p>
             </div>
-            <AnimatedTabs
-              layoutId="landing-comp-tabs"
-              activeId={compFilter}
-              onChange={setCompFilter}
-              tabs={[
-                { id: 'ALL', label: 'Semua' },
-                { id: 'PELAJAR', label: 'Pelajar' },
-                { id: 'MAHASISWA', label: 'Mahasiswa' },
-                { id: 'GRATIS', label: 'Gratis' },
-              ]}
-            />
+            <div className="w-full md:w-auto">
+              <AnimatedTabs
+                layoutId="landing-comp-tabs"
+                activeId={compFilter}
+                onChange={setCompFilter}
+                tabs={[
+                  { id: 'ALL', label: 'Semua' },
+                  { id: 'PELAJAR', label: 'Pelajar' },
+                  { id: 'MAHASISWA', label: 'Mahasiswa' },
+                  { id: 'GRATIS', label: 'Gratis' },
+                ]}
+              />
+            </div>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="mt-7 grid gap-4 sm:mt-8 md:grid-cols-2">
             {filteredCompetitions.map((comp) => (
-              <SpotlightCard key={comp.id} className="p-5 hover:shadow-md">
+              <SpotlightCard key={comp.id} className="p-4 hover:shadow-md sm:p-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-[#EBF2FF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#1652D8]">
                     {comp.targetLevel}
@@ -988,12 +992,12 @@ export function LandingPage() {
                     </span>
                   )}
                 </div>
-                <h3 className="mt-3 font-display text-lg font-extrabold text-[#0B2358]">
+                <h3 className="mt-3 font-display text-base font-extrabold text-[#0B2358] sm:text-lg">
                   {comp.title}
                 </h3>
                 <p className="mt-0.5 text-xs font-bold text-[#2563EB]">{comp.organizer}</p>
                 <p className="mt-2 text-sm text-[#52627A]">{comp.description}</p>
-                <div className="mt-4 flex items-center justify-between border-t border-[#E6EEF9] pt-3 text-xs">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6EEF9] pt-3 text-xs">
                   <span className="font-bold text-[#0B2358]">Deadline: {comp.deadline}</span>
                   <Link
                     to={currentUser ? '/competitions' : '/register'}
@@ -1010,18 +1014,18 @@ export function LandingPage() {
       </section>
 
       {/* FAQ SECTION */}
-      <section id="faq" className="scroll-mt-20 border-t border-[#D5DFEE] bg-white py-18">
+      <section id="faq" className="scroll-mt-20 border-t border-[#D5DFEE] bg-white py-14 sm:py-18">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF2FF] px-3 py-1 text-xs font-extrabold text-[#1652D8]">
               TANYA GAGA (FAQ)
             </span>
-            <h2 className="mt-2 font-display text-3xl font-black text-[#0B2358] sm:text-4xl">
+            <h2 className="mt-2 font-display text-2xl font-black text-[#0B2358] sm:text-4xl">
               Pertanyaan yang Sering Diajukan
             </h2>
           </div>
 
-          <div className="mt-9 space-y-3">
+          <div className="mt-7 space-y-3 sm:mt-9">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -1032,7 +1036,7 @@ export function LandingPage() {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-extrabold text-[#0B2358] cursor-pointer"
+                    className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left font-display text-sm font-extrabold text-[#0B2358] cursor-pointer sm:gap-4 sm:px-5 sm:py-4 sm:text-base"
                   >
                     <span>{item.question}</span>
                     <ChevronDown
@@ -1050,7 +1054,7 @@ export function LandingPage() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.22 }}
                       >
-                        <div className="border-t border-[#D5DFEE]/80 bg-white px-5 py-4 text-sm leading-relaxed text-[#52627A]">
+                        <div className="border-t border-[#D5DFEE]/80 bg-white px-4 py-3.5 text-xs leading-relaxed text-[#52627A] sm:px-5 sm:py-4 sm:text-sm">
                           {item.answer}
                         </div>
                       </motion.div>
@@ -1064,7 +1068,7 @@ export function LandingPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#0B2358] py-14 text-white">
+      <footer className="bg-[#0B2358] pt-12 pb-22 text-white sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-5">

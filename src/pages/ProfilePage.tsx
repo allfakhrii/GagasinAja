@@ -41,7 +41,7 @@ export function ProfilePage() {
     >
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <div className="rounded-[24px] border border-[#D5DFEE] bg-white p-6 text-center">
+          <div className="rounded-[24px] border border-[#D5DFEE] bg-white p-5 text-center sm:p-6">
             <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#EBF2FF] text-[#2563EB]">
               <UserIcon className="h-10 w-10" />
             </div>
@@ -88,7 +88,7 @@ export function ProfilePage() {
 
         <form
           onSubmit={handleSave}
-          className="rounded-[24px] border border-[#D5DFEE] bg-white p-6 lg:col-span-8"
+          className="rounded-[24px] border border-[#D5DFEE] bg-white p-5 sm:p-6 lg:col-span-8"
         >
           <h3 className="font-display text-lg font-black text-[#0B2358]">Edit Data Profil</h3>
 
@@ -175,7 +175,7 @@ export function ProfilePage() {
 
           <button
             type="submit"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1652D8] cursor-pointer"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1652D8] cursor-pointer sm:w-auto"
           >
             <Save className="h-4 w-4" />
             Simpan Perubahan

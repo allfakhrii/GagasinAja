@@ -49,7 +49,7 @@ export function ResourcesPage() {
       subtitle="Modul bongkar strategi esai juara dan template naskah ilmiah siap unduh."
     >
       <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <AnimatedTabs
             layoutId="resource-tabs"
             activeId={tab}
@@ -73,7 +73,7 @@ export function ResourcesPage() {
             <button
               type="button"
               onClick={() => setShowAdd((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1652D8] cursor-pointer"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1652D8] cursor-pointer sm:w-auto"
             >
               {showAdd ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
               {showAdd ? 'Tutup Form' : 'Tambah Modul / Template'}
@@ -200,7 +200,7 @@ export function ResourcesPage() {
                   <p className="mt-1.5 text-sm text-[#52627A]">{res.description}</p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#E6EEF9] pt-3 text-xs">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6EEF9] pt-3 text-xs">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#52627A]">
                     {res.durationMinutes ? (
                       <>

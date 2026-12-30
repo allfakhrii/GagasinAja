@@ -21,17 +21,17 @@ export function PaymentGate({ featureName, description }: PaymentGateProps) {
       animate={{ opacity: 1, y: 0 }}
       className="mx-auto max-w-3xl overflow-hidden rounded-[26px] border border-[#D5DFEE] bg-white shadow-sm"
     >
-      <div className="relative bg-gradient-to-br from-[#0B2358] via-[#1652D8] to-[#2563EB] p-7 text-white">
-        <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+      <div className="relative bg-gradient-to-br from-[#0B2358] via-[#1652D8] to-[#2563EB] p-5 text-white sm:p-7">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center sm:gap-5">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-[#F5B71A]">
-              <Lock className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold text-[#F5B71A] sm:text-xs">
+              <Lock className="h-3.5 w-3.5 shrink-0" />
               GERBANG AKSES LMS (PAYMENT GATE)
             </span>
-            <h2 className="mt-3 font-display text-2xl font-extrabold sm:text-3xl">
+            <h2 className="mt-3 font-display text-xl font-extrabold sm:text-3xl">
               {featureName} Masih Terkunci
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-blue-100">
+            <p className="mt-2 max-w-xl text-xs leading-relaxed text-blue-100 sm:text-sm">
               {description ||
                 'Fitur ini otomatis terbuka setelah kamu mengajukan paket langganan, membayar via QRIS, dan bukti pembayaranmu di-ACC oleh Tim Admin Gagasin.Aja.'}
             </p>
@@ -39,12 +39,12 @@ export function PaymentGate({ featureName, description }: PaymentGateProps) {
           <img
             src="/assets/maskot.png"
             alt="Maskot Gaga Gagasin.Aja"
-            className="h-24 w-auto rounded-2xl border-2 border-white/25 object-cover shadow-md"
+            className="hidden h-24 w-auto rounded-2xl border-2 border-white/25 object-cover shadow-md sm:block"
           />
         </div>
       </div>
 
-      <div className="p-7">
+      <div className="p-5 sm:p-7">
         {pendingOrder ? (
           <div className="rounded-2xl border border-[#FDE68A] bg-[#FEF3C7]/60 p-5">
             <div className="flex items-start gap-3">
@@ -113,7 +113,7 @@ export function PaymentGate({ featureName, description }: PaymentGateProps) {
             </div>
             <Link
               to="/orders"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1652D8]"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1652D8] sm:w-auto sm:py-2.5"
             >
               Ajukan Paket Sekarang
               <ArrowRight className="h-4 w-4" />

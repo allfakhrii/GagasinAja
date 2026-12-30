@@ -65,7 +65,7 @@ export function LoginPage() {
   return (
     <div className="grid min-h-screen w-full bg-white lg:grid-cols-12">
       {/* Left Full-Bleed Brand Panel */}
-      <section className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071A45] via-[#0F3182] to-[#2563EB] px-6 pt-7 pb-0 text-white sm:px-10 lg:col-span-5 lg:min-h-screen lg:px-11 lg:pt-9 xl:col-span-6 xl:px-16 xl:pt-11">
+      <section className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071A45] via-[#0F3182] to-[#2563EB] px-5 pt-5 pb-0 text-white sm:px-10 sm:pt-7 lg:col-span-5 lg:min-h-screen lg:px-11 lg:pt-9 xl:col-span-6 xl:px-16 xl:pt-11">
         {/* Ambient Brand Glows & Dot Pattern */}
         <div
           aria-hidden="true"
@@ -98,8 +98,8 @@ export function LoginPage() {
         </div>
 
         {/* Center Copy + Trust Chips */}
-        <div className="relative z-10 mt-8 flex flex-col items-center text-center lg:mt-10">
-          <h1 className="font-display text-3xl leading-[1.12] font-black tracking-tight sm:text-4xl xl:text-[2.75rem]">
+        <div className="relative z-10 mt-5 flex flex-col items-center text-center sm:mt-8 lg:mt-10">
+          <h1 className="font-display text-2xl leading-[1.12] font-black tracking-tight sm:text-4xl xl:text-[2.75rem]">
             <BlurText
               text="Selamat Datang Kembali, Pejuang Esai!"
               highlightWords={['Pejuang', 'Esai!']}
@@ -109,12 +109,12 @@ export function LoginPage() {
             />
           </h1>
 
-          <p className="mt-3.5 max-w-md text-sm leading-relaxed text-blue-100/90 sm:text-[15px]">
+          <p className="mt-2.5 max-w-md text-xs leading-relaxed text-blue-100/90 sm:mt-3.5 sm:text-[15px]">
             Masuk ke Gagasin.Aja LMS untuk melanjutkan bimbingan esai, cek status ACC QRIS, dan
             berdiskusi bersama mentor juara.
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs text-blue-50/90">
+          <div className="mt-4 hidden flex-wrap items-center justify-center gap-2.5 text-xs text-blue-50/90 sm:mt-5 sm:flex">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-semibold backdrop-blur-xs">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#14B8A6]" />
               Mentoring 1-on-1 &amp; Batch
@@ -127,8 +127,8 @@ export function LoginPage() {
         </div>
 
         {/* Bottom-Anchored 2D Gaga Peeking Up & Waving */}
-        <div className="relative z-10 mt-4 -mb-10 flex justify-center sm:-mb-11 lg:mt-auto lg:-mb-12 xl:-mb-14">
-          <GagaPeek2D />
+        <div className="relative z-10 mt-3 -mb-5 flex justify-center sm:mt-4 sm:-mb-10 lg:mt-auto lg:-mb-12 xl:-mb-14">
+          <GagaPeek2D className="max-w-[190px] sm:max-w-[340px] lg:max-w-[520px] xl:max-w-[570px]" />
         </div>
       </section>
 
@@ -157,14 +157,14 @@ export function LoginPage() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto my-auto w-full max-w-[490px] py-8 lg:py-6"
+          className="mx-auto my-auto w-full max-w-[490px] py-6 sm:py-8 lg:py-6"
         >
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-[14px_14px_14px_4px] bg-[#EBF2FF] px-3 py-1 text-[11px] font-extrabold tracking-wide text-[#1652D8] uppercase">
               <Sparkles className="h-3 w-3 text-[#F59E0B]" />
               Akses Dashboard LMS
             </span>
-            <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-[#0B2358] sm:text-[2rem]">
+            <h2 className="mt-3 font-display text-2xl font-black tracking-tight text-[#0B2358] sm:text-[2rem]">
               Masuk ke Akun LMS
             </h2>
             <p className="mt-1.5 text-sm text-[#52627A]">
@@ -210,7 +210,7 @@ export function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nama@email.com"
-                  className="w-full rounded-xl border border-[#C5D3EA] bg-[#FAF8F3] py-3.5 pr-4 pl-10 text-sm font-medium text-[#0B2358] transition placeholder:text-[#52627A]/70 focus:border-[#2563EB] focus:bg-white focus:ring-4 focus:ring-[#2563EB]/12 focus:outline-none"
+                  className="w-full rounded-xl border border-[#C5D3EA] bg-[#FAF8F3] py-3 pr-4 pl-10 text-base font-medium text-[#0B2358] transition placeholder:text-[#52627A]/70 focus:border-[#2563EB] focus:bg-white focus:ring-4 focus:ring-[#2563EB]/12 focus:outline-none sm:py-3.5 sm:text-sm"
                 />
               </div>
             </div>
@@ -231,7 +231,7 @@ export function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Masukkan kata sandi"
-                  className="w-full rounded-xl border border-[#C5D3EA] bg-[#FAF8F3] py-3.5 pr-11 pl-10 text-sm font-medium text-[#0B2358] transition placeholder:text-[#52627A]/70 focus:border-[#2563EB] focus:bg-white focus:ring-4 focus:ring-[#2563EB]/12 focus:outline-none"
+                  className="w-full rounded-xl border border-[#C5D3EA] bg-[#FAF8F3] py-3 pr-11 pl-10 text-base font-medium text-[#0B2358] transition placeholder:text-[#52627A]/70 focus:border-[#2563EB] focus:bg-white focus:ring-4 focus:ring-[#2563EB]/12 focus:outline-none sm:py-3.5 sm:text-sm"
                 />
                 <button
                   type="button"
@@ -259,8 +259,8 @@ export function LoginPage() {
               <div className="absolute inset-0 flex items-center" aria-hidden="true">
                 <div className="w-full border-t border-[#E6EEF9]" />
               </div>
-              <div className="relative flex items-center gap-1.5 bg-white px-3 text-xs font-extrabold text-[#0B2358]">
-                <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
+              <div className="relative flex flex-wrap items-center justify-center gap-1.5 bg-white px-3 text-center text-xs font-extrabold text-[#0B2358]">
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
                 <span>Coba Instan Akun Demo</span>
                 <code className="rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#1652D8]">
                   gagasin123

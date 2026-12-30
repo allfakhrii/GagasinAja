@@ -66,7 +66,7 @@ export function DynamicIslandNav({ selectedPackageCount = 0 }: DynamicIslandNavP
   };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-3.5 z-50 flex justify-center px-3 sm:top-4 sm:px-6">
+    <div className="pointer-events-none fixed inset-x-0 top-2.5 z-50 flex justify-center px-2.5 sm:top-4 sm:px-6">
       <motion.nav
         ref={navRef}
         layout
@@ -75,7 +75,7 @@ export function DynamicIslandNav({ selectedPackageCount = 0 }: DynamicIslandNavP
         transition={{ type: 'spring', stiffness: 360, damping: 32 }}
         className={cn(
           'pointer-events-auto relative overflow-hidden text-[#0B2358] transition-all duration-300',
-          mobileExpanded ? 'w-full max-w-md rounded-[30px]' : 'rounded-full',
+          mobileExpanded ? 'w-full max-w-md rounded-[26px] sm:rounded-[30px]' : 'rounded-full',
           scrolled
             ? 'liquid-glass-island-scrolled w-full max-w-[820px]'
             : 'liquid-glass-island w-full max-w-[1040px]'
@@ -101,12 +101,12 @@ export function DynamicIslandNav({ selectedPackageCount = 0 }: DynamicIslandNavP
         {/* Top Row */}
         <div
           className={cn(
-            'relative z-10 flex items-center justify-between gap-2 transition-all duration-300',
-            scrolled ? 'px-3.5 py-2 sm:px-4' : 'px-4 py-2.5 sm:px-5'
+            'relative z-10 flex items-center justify-between gap-1.5 sm:gap-2 transition-all duration-300',
+            scrolled ? 'px-3 py-1.5 sm:px-4 sm:py-2' : 'px-3 py-2 sm:px-5 sm:py-2.5'
           )}
         >
           {/* Left: Brand Pill */}
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex min-w-0 shrink items-center gap-1.5 sm:gap-2">
             <Link
               to="/"
               onClick={() => {
@@ -115,7 +115,7 @@ export function DynamicIslandNav({ selectedPackageCount = 0 }: DynamicIslandNavP
               }}
               className="flex shrink-0 items-center"
             >
-              <BrandLogo showTagline={false} className="scale-90 origin-left" />
+              <BrandLogo showTagline={false} className="origin-left scale-[0.82] sm:scale-90" />
             </Link>
             {scrolled && selectedPackageCount > 0 && (
               <motion.a
@@ -163,7 +163,7 @@ export function DynamicIslandNav({ selectedPackageCount = 0 }: DynamicIslandNavP
             {currentUser ? (
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#1652D8] to-[#0B2358] px-4 py-2 text-xs font-extrabold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_6px_16px_rgba(11,35,88,0.22)] transition hover:brightness-110"
+                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#1652D8] to-[#0B2358] px-3 py-2 text-[11px] font-extrabold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_6px_16px_rgba(11,35,88,0.22)] transition hover:brightness-110 sm:px-4 sm:text-xs"
               >
                 Dashboard
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -178,7 +178,7 @@ export function DynamicIslandNav({ selectedPackageCount = 0 }: DynamicIslandNavP
                 </Link>
                 <Link
                   to="/register"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#3B82F6] to-[#1D4ED8] px-4 py-2 text-xs font-extrabold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.55),0_6px_16px_rgba(37,99,235,0.28)] transition hover:brightness-110"
+                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-b from-[#3B82F6] to-[#1D4ED8] px-3 py-2 text-[11px] font-extrabold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.55),0_6px_16px_rgba(37,99,235,0.28)] transition hover:brightness-110 sm:gap-1.5 sm:px-4 sm:text-xs"
                 >
                   Daftar
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -205,7 +205,7 @@ export function DynamicIslandNav({ selectedPackageCount = 0 }: DynamicIslandNavP
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.22 }}
-              className="relative z-10 border-t border-white/55 px-4 pb-4 pt-3 md:hidden"
+              className="relative z-10 border-t border-white/55 px-3.5 pb-4 pt-3 md:hidden"
             >
               <div className="grid grid-cols-2 gap-2">
                 {NAV_LINKS.map((link) => (
@@ -213,7 +213,12 @@ export function DynamicIslandNav({ selectedPackageCount = 0 }: DynamicIslandNavP
                     key={link.id}
                     href={link.href}
                     onClick={() => setMobileExpanded(false)}
-                    className="rounded-2xl border border-white/70 bg-white/50 px-3.5 py-2.5 text-center text-xs font-extrabold text-[#0B2358] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)] backdrop-blur-md transition hover:bg-white/80 hover:text-[#2563EB]"
+                    className={cn(
+                      'rounded-2xl border px-3 py-2.5 text-center text-xs font-extrabold backdrop-blur-md transition',
+                      activeSection === link.id
+                        ? 'border-[#2563EB]/30 bg-[#2563EB] text-white shadow-sm'
+                        : 'border-white/70 bg-white/55 text-[#0B2358] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)] hover:bg-white/80 hover:text-[#2563EB]'
+                    )}
                   >
                     {link.label}
                   </a>
@@ -222,12 +227,22 @@ export function DynamicIslandNav({ selectedPackageCount = 0 }: DynamicIslandNavP
                   <Link
                     to="/login"
                     onClick={() => setMobileExpanded(false)}
-                    className="rounded-2xl border border-[#2563EB]/25 bg-[#2563EB]/12 px-3.5 py-2.5 text-center text-xs font-extrabold text-[#1652D8] backdrop-blur-md"
+                    className="rounded-2xl border border-[#2563EB]/25 bg-[#2563EB]/12 px-3 py-2.5 text-center text-xs font-extrabold text-[#1652D8] backdrop-blur-md"
                   >
                     Masuk Akun
                   </Link>
                 )}
               </div>
+              {selectedPackageCount > 0 && (
+                <a
+                  href="#paket-layanan"
+                  onClick={() => setMobileExpanded(false)}
+                  className="mt-2.5 flex items-center justify-center gap-1.5 rounded-2xl bg-[#F5B71A]/90 px-3 py-2 text-xs font-black text-[#0B2358]"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {selectedPackageCount} Paket Dipilih — Lihat Estimasi
+                </a>
+              )}
             </motion.div>
           )}
         </AnimatePresence>

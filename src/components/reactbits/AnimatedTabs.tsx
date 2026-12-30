@@ -25,7 +25,7 @@ export function AnimatedTabs({
   return (
     <div
       className={cn(
-        'inline-flex flex-wrap items-center gap-1 rounded-2xl border border-[#D5DFEE] bg-white/90 p-1.5 shadow-xs',
+        'inline-flex w-full flex-wrap items-center gap-1 rounded-2xl border border-[#D5DFEE] bg-white/90 p-1 shadow-xs sm:w-auto sm:p-1.5',
         className
       )}
     >
@@ -37,7 +37,7 @@ export function AnimatedTabs({
             type="button"
             onClick={() => onChange(tab.id)}
             className={cn(
-              'relative rounded-xl px-4 py-2 text-sm font-semibold transition-colors cursor-pointer',
+              'relative shrink-0 whitespace-nowrap rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:px-4 sm:py-2 sm:text-sm',
               isActive ? 'text-white' : 'text-[#52627A] hover:text-[#0B2358]'
             )}
           >
@@ -48,12 +48,12 @@ export function AnimatedTabs({
                 className="absolute inset-0 rounded-xl bg-[#2563EB] shadow-sm"
               />
             )}
-            <span className="relative z-10 flex items-center gap-2">
+            <span className="relative z-10 flex items-center gap-1.5 sm:gap-2">
               <span>{tab.label}</span>
               {tab.badge !== undefined && (
                 <span
                   className={cn(
-                    'rounded-full px-2 py-0.5 text-[11px] font-bold',
+                    'rounded-full px-1.5 py-0.5 text-[10px] font-bold sm:px-2 sm:text-[11px]',
                     isActive ? 'bg-white/20 text-white' : 'bg-[#EBF2FF] text-[#1652D8]'
                   )}
                 >

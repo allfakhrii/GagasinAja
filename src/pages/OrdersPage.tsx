@@ -351,11 +351,11 @@ export function OrdersPage() {
                             </div>
                           </div>
 
-                          <div className="mt-3.5 flex flex-wrap gap-2.5">
+                          <div className="mt-3.5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-2.5">
                             <button
                               type="button"
                               onClick={() => handleAdminAcc(order)}
-                              className="inline-flex items-center gap-2 rounded-xl bg-[#0B7A6B] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#085F53] cursor-pointer"
+                              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B7A6B] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#085F53] cursor-pointer sm:w-auto"
                             >
                               <ShieldCheck className="h-4 w-4" />
                               ACC Pembayaran &amp; Buka Akses LMS
@@ -363,7 +363,7 @@ export function OrdersPage() {
                             <button
                               type="button"
                               onClick={() => handleAdminReject(order)}
-                              className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-extrabold text-rose-700 transition hover:bg-rose-100 cursor-pointer"
+                              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-extrabold text-rose-700 transition hover:bg-rose-100 cursor-pointer sm:w-auto"
                             >
                               <XCircle className="h-4 w-4" />
                               Tolak Bukti
@@ -458,337 +458,259 @@ export function OrdersPage() {
           </motion.div>
         )}
 
-        {/* Checkout Multi-Paket + QRIS */}
-        <form onSubmit={handleSubmitOrder} className="grid gap-6 lg:grid-cols-12">
-          {/* Left: Select Packages + Upload Proof */}
-          <div className="space-y-5 lg:col-span-7">
-            <div className="rounded-[24px] border border-[#D5DFEE] bg-white p-6">
-              <h2 className="font-display text-lg font-black text-[#0B2358]">
-                1. Pilih Paket Layanan (Bisa Multi-Paket)
-              </h2>
+        {/* Checkout Multi-Paket + QRIS (Mobile: 1. Paket -> 2. QRIS -> 3. Upload; Desktop: 2 kolom) */}
+        <form onSubmit={handleSubmitOrder} className="grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-6">
+          {/* Step 1: Select Packages */}
+          <div className="rounded-[24px] border border-[#D5DFEE] bg-white p-4 sm:p-6 lg:col-span-7">
+            <h2 className="font-display text-base font-black text-[#0B2358] sm:text-lg">
+              1. Pilih Paket Layanan (Bisa Multi-Paket)
+            </h2>
 
-              <div className="mt-4 space-y-3">
-                {/* 01 Proofreading */}
-                <div
-                  className={cn(
-                    'rounded-2xl border-2 p-4 transition',
-                    selectedPackages.includes('PROOFREADING')
-                      ? 'border-[#2563EB] bg-[#EBF2FF]/45'
-                      : 'border-[#E4ECF8] bg-[#FAF8F3]'
-                  )}
-                >
-                  <label className="flex cursor-pointer items-center justify-between gap-3">
-                    <span className="flex items-center gap-3">
-                      <input
-                        type="checkbox"
-                        checked={selectedPackages.includes('PROOFREADING')}
-                        onChange={() => togglePackage('PROOFREADING')}
-                        className="h-4 w-4 accent-[#2563EB]"
-                      />
-                      <div>
-                        <div className="font-display text-sm font-extrabold text-[#0B2358]">
-                          01. Proofreading Naskah (1x Revisi)
-                        </div>
-                        <div className="text-xs text-[#52627A]">{proofInfo.tierLabel}</div>
-                      </div>
-                    </span>
-                    <span className="font-display text-base font-black text-[#2563EB]">
-                      {formatIDR(proofInfo.price)}
-                    </span>
-                  </label>
-
-                  {selectedPackages.includes('PROOFREADING') && (
-                    <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-[#D5DFEE] pt-3">
-                      <label className="text-xs font-bold text-[#0B2358]">Jumlah Halaman:</label>
-                      <input
-                        type="range"
-                        min={1}
-                        max={35}
-                        value={Math.min(35, proofPages)}
-                        onChange={(e) => setProofPages(Number(e.target.value))}
-                        className="flex-1 accent-[#2563EB]"
-                      />
-                      <input
-                        type="number"
-                        min={1}
-                        max={100}
-                        value={proofPages}
-                        onChange={(e) => setProofPages(Math.max(1, Number(e.target.value) || 1))}
-                        className="w-18 rounded-lg border border-[#C5D3EA] bg-white px-2.5 py-1 text-xs font-extrabold"
-                      />
-                    </div>
-                  )}
-                </div>
-
-                {/* 02 Kelas Reguler */}
-                <label
-                  className={cn(
-                    'flex cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 p-4 transition',
-                    selectedPackages.includes('REGULER_BATCH')
-                      ? 'border-[#F59E0B] bg-[#FEF3C7]/45'
-                      : 'border-[#E4ECF8] bg-[#FAF8F3]'
-                  )}
-                >
-                  <span className="flex items-center gap-3">
+            <div className="mt-4 space-y-3">
+              {/* 01 Proofreading */}
+              <div
+                className={cn(
+                  'rounded-2xl border-2 p-3.5 transition sm:p-4',
+                  selectedPackages.includes('PROOFREADING')
+                    ? 'border-[#2563EB] bg-[#EBF2FF]/45'
+                    : 'border-[#E4ECF8] bg-[#FAF8F3]'
+                )}
+              >
+                <label className="flex cursor-pointer items-start justify-between gap-2.5 sm:items-center sm:gap-3">
+                  <span className="flex items-start gap-2.5 sm:items-center sm:gap-3">
                     <input
                       type="checkbox"
-                      checked={selectedPackages.includes('REGULER_BATCH')}
-                      onChange={() => togglePackage('REGULER_BATCH')}
-                      className="h-4 w-4 accent-[#F59E0B]"
+                      checked={selectedPackages.includes('PROOFREADING')}
+                      onChange={() => togglePackage('PROOFREADING')}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#2563EB] sm:mt-0"
                     />
                     <div>
                       <div className="font-display text-sm font-extrabold text-[#0B2358]">
-                        02. Kelas Reguler Mentoring / Batch
+                        01. Proofreading Naskah (1x Revisi)
                       </div>
-                      <div className="text-xs text-[#52627A]">
-                        Materi terstruktur, tugas submission, forum kelas lifetime &amp; Lounge Pejuang
-                      </div>
+                      <div className="text-xs text-[#52627A]">{proofInfo.tierLabel}</div>
                     </div>
                   </span>
-                  <span className="font-display text-base font-black text-[#92400E]">Rp20.000</span>
+                  <span className="shrink-0 font-display text-sm font-black text-[#2563EB] sm:text-base">
+                    {formatIDR(proofInfo.price)}
+                  </span>
                 </label>
 
-                {/* 03 One on One */}
-                <div
-                  className={cn(
-                    'rounded-2xl border-2 p-4 transition',
-                    selectedPackages.includes('ONE_ON_ONE')
-                      ? 'border-[#0B7A6B] bg-[#E6F7F4]/55'
-                      : 'border-[#E4ECF8] bg-[#FAF8F3]'
-                  )}
-                >
-                  <label className="flex cursor-pointer items-center justify-between gap-3">
-                    <span className="flex items-center gap-3">
-                      <input
-                        type="checkbox"
-                        checked={selectedPackages.includes('ONE_ON_ONE')}
-                        onChange={() => togglePackage('ONE_ON_ONE')}
-                        className="h-4 w-4 accent-[#0B7A6B]"
-                      />
-                      <div>
-                        <div className="font-display text-sm font-extrabold text-[#0B2358]">
-                          03. Kelas One on One Intensif
-                        </div>
-                        <div className="text-xs text-[#52627A]">
-                          3x sesi @1 jam, timeline submission, 2x proofreading &amp; Room Chat Privat Mentor
-                        </div>
-                      </div>
-                    </span>
-                    <span className="font-display text-base font-black text-[#0B7A6B]">
-                      {oneOnOneMode === 'TIM' ? 'Rp80.000' : 'Rp65.000'}
-                    </span>
-                  </label>
-
-                  {selectedPackages.includes('ONE_ON_ONE') && (
-                    <div className="mt-3 space-y-3 border-t border-[#C6E8E2] pt-3">
-                      <div className="flex gap-2">
-                        {(['INDIVIDU', 'TIM'] as const).map((mode) => (
-                          <button
-                            key={mode}
-                            type="button"
-                            onClick={() => setOneOnOneMode(mode)}
-                            className={cn(
-                              'flex-1 rounded-xl border px-3 py-2 text-xs font-extrabold transition cursor-pointer',
-                              oneOnOneMode === mode
-                                ? 'border-[#0B7A6B] bg-[#0B7A6B] text-white'
-                                : 'border-[#D5DFEE] bg-white text-[#0B2358]'
-                            )}
-                          >
-                            {mode === 'INDIVIDU' ? 'Individu — Rp65.000' : 'Tim — Rp80.000'}
-                          </button>
-                        ))}
-                      </div>
-
-                      {oneOnOneMode === 'TIM' && (
-                        <div className="space-y-2.5 rounded-xl bg-white p-3.5 ring-1 ring-[#D5DFEE]">
-                          <input
-                            type="text"
-                            required
-                            value={teamName}
-                            onChange={(e) => setTeamName(e.target.value)}
-                            placeholder="Nama Tim Lomba (Contoh: Tim Garuda Inovasi)"
-                            className="w-full rounded-lg border border-[#C5D3EA] px-3 py-2 text-xs font-bold"
-                          />
-                          {teamMembers.map((m, idx) => (
-                            <div key={idx} className="grid grid-cols-2 gap-2">
-                              <input
-                                type="text"
-                                value={m.name}
-                                onChange={(e) =>
-                                  setTeamMembers((prev) =>
-                                    prev.map((item, i) =>
-                                      i === idx ? { ...item, name: e.target.value } : item
-                                    )
-                                  )
-                                }
-                                placeholder={`Nama Anggota ${idx + 1}`}
-                                className="rounded-lg border border-[#C5D3EA] px-2.5 py-1.5 text-xs"
-                              />
-                              <input
-                                type="text"
-                                value={m.institution}
-                                onChange={(e) =>
-                                  setTeamMembers((prev) =>
-                                    prev.map((item, i) =>
-                                      i === idx ? { ...item, institution: e.target.value } : item
-                                    )
-                                  )
-                                }
-                                placeholder="Sekolah / Kampus"
-                                className="rounded-lg border border-[#C5D3EA] px-2.5 py-1.5 text-xs"
-                              />
-                            </div>
-                          ))}
-                          {teamMembers.length < 3 && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setTeamMembers((prev) => [...prev, { name: '', institution: '' }])
-                              }
-                              className="inline-flex items-center gap-1 text-xs font-bold text-[#0B7A6B] hover:underline cursor-pointer"
-                            >
-                              <Plus className="h-3.5 w-3.5" /> Tambah Anggota Ke-3
-                            </button>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Promo & Notes */}
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block text-xs font-extrabold text-[#0B2358]">
-                    Kode Promo (PEJUANG10 / GAGASIN5K)
-                  </label>
-                  <input
-                    type="text"
-                    value={promoCode}
-                    onChange={(e) => setPromoCode(e.target.value)}
-                    placeholder="Opsional"
-                    className="w-full rounded-xl border border-[#C5D3EA] bg-[#FAF8F3] px-3.5 py-2.5 text-xs font-bold uppercase focus:border-[#2563EB] focus:bg-white focus:outline-none"
-                  />
-                  {calc.promoNote && (
-                    <span className="mt-1 inline-block text-[11px] font-bold text-[#0B7A6B]">
-                      ✓ {calc.promoNote}
-                    </span>
-                  )}
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-extrabold text-[#0B2358]">
-                    Target Lomba / Catatan
-                  </label>
-                  <input
-                    type="text"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Contoh: Persiapan lomba esai UGM bulan depan"
-                    className="w-full rounded-xl border border-[#C5D3EA] bg-[#FAF8F3] px-3.5 py-2.5 text-xs font-medium focus:border-[#2563EB] focus:bg-white focus:outline-none"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* 2. Upload Bukti Pembayaran QRIS */}
-            <div className="rounded-[24px] border border-[#D5DFEE] bg-white p-6">
-              <h2 className="font-display text-lg font-black text-[#0B2358]">
-                2. Unggah Bukti Pembayaran QRIS
-              </h2>
-              <p className="mt-1 text-xs text-[#52627A]">
-                Setelah scan QRIS di samping, unggah screenshot bukti berhasil agar Admin dapat meng-ACC akunmu.
-              </p>
-
-              <div className="mt-4">
-                {proofImageUrl ? (
-                  <div className="flex flex-col items-center gap-4 rounded-2xl border border-[#D5DFEE] bg-[#FAF8F3] p-4 sm:flex-row">
-                    <img
-                      src={proofImageUrl}
-                      alt="Pratinjau bukti bayar"
-                      className="h-32 w-28 rounded-xl border border-[#D5DFEE] object-cover"
+                {selectedPackages.includes('PROOFREADING') && (
+                  <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-[#D5DFEE] pt-3">
+                    <label className="text-xs font-bold text-[#0B2358]">Jumlah Halaman:</label>
+                    <input
+                      type="range"
+                      min={1}
+                      max={35}
+                      value={Math.min(35, proofPages)}
+                      onChange={(e) => setProofPages(Number(e.target.value))}
+                      className="min-w-32 flex-1 accent-[#2563EB]"
                     />
-                    <div className="flex-1 text-center sm:text-left">
-                      <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
-                        <Check className="h-3 w-3" /> Bukti Siap Dikirim
-                      </div>
-                      <div className="mt-1.5 truncate text-sm font-bold text-[#0B2358]">
-                        {proofFileName}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setProofImageUrl('');
-                          setProofFileName('');
-                        }}
-                        className="mt-2 text-xs font-bold text-rose-600 hover:underline cursor-pointer"
-                      >
-                        Hapus &amp; ganti gambar
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#C5D3EA] bg-[#FAF8F3] p-7 text-center transition hover:border-[#2563EB] hover:bg-[#EBF2FF]/40">
-                      <Upload className="h-8 w-8 text-[#2563EB]" />
-                      <span className="mt-2 font-display text-sm font-extrabold text-[#0B2358]">
-                        Klik untuk pilih foto bukti bayar QRIS
-                      </span>
-                      <span className="mt-0.5 text-xs text-[#52627A]">
-                        Format JPG, PNG, atau WEBP
-                      </span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => handleFileChange(e)}
-                        className="hidden"
-                      />
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setProofImageUrl(DEMO_RECEIPT_SVG);
-                        setProofFileName(`bukti-qris-${Date.now().toString().slice(-4)}.png`);
-                      }}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#EBF2FF] px-3.5 py-2 text-xs font-extrabold text-[#1652D8] transition hover:bg-blue-100 cursor-pointer"
-                    >
-                      <Sparkles className="h-3.5 w-3.5" />
-                      Gunakan Contoh Struk QRIS Demo (untuk tes cepat)
-                    </button>
+                    <input
+                      type="number"
+                      min={1}
+                      max={100}
+                      value={proofPages}
+                      onChange={(e) => setProofPages(Math.max(1, Number(e.target.value) || 1))}
+                      className="w-18 rounded-lg border border-[#C5D3EA] bg-white px-2.5 py-1 text-xs font-extrabold"
+                    />
                   </div>
                 )}
               </div>
 
-              <button
-                type="submit"
-                disabled={calc.finalTotal <= 0}
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#2563EB] py-3.5 text-sm font-black text-white shadow-lg shadow-blue-600/20 transition hover:bg-[#1652D8] disabled:opacity-50 cursor-pointer"
+              {/* 02 Kelas Reguler */}
+              <label
+                className={cn(
+                  'flex cursor-pointer items-start justify-between gap-2.5 rounded-2xl border-2 p-3.5 transition sm:items-center sm:gap-3 sm:p-4',
+                  selectedPackages.includes('REGULER_BATCH')
+                    ? 'border-[#F59E0B] bg-[#FEF3C7]/45'
+                    : 'border-[#E4ECF8] bg-[#FAF8F3]'
+                )}
               >
-                <QrCode className="h-4 w-4" />
-                Ajukan Langganan ({formatIDR(calc.finalTotal)}) untuk ACC Admin
-              </button>
+                <span className="flex items-start gap-2.5 sm:items-center sm:gap-3">
+                  <input
+                    type="checkbox"
+                    checked={selectedPackages.includes('REGULER_BATCH')}
+                    onChange={() => togglePackage('REGULER_BATCH')}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#F59E0B] sm:mt-0"
+                  />
+                  <div>
+                    <div className="font-display text-sm font-extrabold text-[#0B2358]">
+                      02. Kelas Reguler Mentoring / Batch
+                    </div>
+                    <div className="text-xs text-[#52627A]">
+                      Materi terstruktur, tugas submission, forum kelas lifetime &amp; Lounge Pejuang
+                    </div>
+                  </div>
+                </span>
+                <span className="shrink-0 font-display text-sm font-black text-[#92400E] sm:text-base">
+                  Rp20.000
+                </span>
+              </label>
+
+              {/* 03 One on One */}
+              <div
+                className={cn(
+                  'rounded-2xl border-2 p-3.5 transition sm:p-4',
+                  selectedPackages.includes('ONE_ON_ONE')
+                    ? 'border-[#0B7A6B] bg-[#E6F7F4]/55'
+                    : 'border-[#E4ECF8] bg-[#FAF8F3]'
+                )}
+              >
+                <label className="flex cursor-pointer items-start justify-between gap-2.5 sm:items-center sm:gap-3">
+                  <span className="flex items-start gap-2.5 sm:items-center sm:gap-3">
+                    <input
+                      type="checkbox"
+                      checked={selectedPackages.includes('ONE_ON_ONE')}
+                      onChange={() => togglePackage('ONE_ON_ONE')}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#0B7A6B] sm:mt-0"
+                    />
+                    <div>
+                      <div className="font-display text-sm font-extrabold text-[#0B2358]">
+                        03. Kelas One on One Intensif
+                      </div>
+                      <div className="text-xs text-[#52627A]">
+                        3x sesi @1 jam, timeline submission, 2x proofreading &amp; Room Chat Privat Mentor
+                      </div>
+                    </div>
+                  </span>
+                  <span className="shrink-0 font-display text-sm font-black text-[#0B7A6B] sm:text-base">
+                    {oneOnOneMode === 'TIM' ? 'Rp80.000' : 'Rp65.000'}
+                  </span>
+                </label>
+
+                {selectedPackages.includes('ONE_ON_ONE') && (
+                  <div className="mt-3 space-y-3 border-t border-[#C6E8E2] pt-3">
+                    <div className="flex gap-2">
+                      {(['INDIVIDU', 'TIM'] as const).map((mode) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          onClick={() => setOneOnOneMode(mode)}
+                          className={cn(
+                            'flex-1 rounded-xl border px-2.5 py-2 text-xs font-extrabold transition cursor-pointer sm:px-3',
+                            oneOnOneMode === mode
+                              ? 'border-[#0B7A6B] bg-[#0B7A6B] text-white'
+                              : 'border-[#D5DFEE] bg-white text-[#0B2358]'
+                          )}
+                        >
+                          {mode === 'INDIVIDU' ? 'Individu — Rp65rb' : 'Tim — Rp80rb'}
+                        </button>
+                      ))}
+                    </div>
+
+                    {oneOnOneMode === 'TIM' && (
+                      <div className="space-y-2.5 rounded-xl bg-white p-3 ring-1 ring-[#D5DFEE] sm:p-3.5">
+                        <input
+                          type="text"
+                          required
+                          value={teamName}
+                          onChange={(e) => setTeamName(e.target.value)}
+                          placeholder="Nama Tim Lomba (Contoh: Tim Garuda Inovasi)"
+                          className="w-full rounded-lg border border-[#C5D3EA] px-3 py-2 text-xs font-bold"
+                        />
+                        {teamMembers.map((m, idx) => (
+                          <div key={idx} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            <input
+                              type="text"
+                              value={m.name}
+                              onChange={(e) =>
+                                setTeamMembers((prev) =>
+                                  prev.map((item, i) =>
+                                    i === idx ? { ...item, name: e.target.value } : item
+                                  )
+                                )
+                              }
+                              placeholder={`Nama Anggota ${idx + 1}`}
+                              className="rounded-lg border border-[#C5D3EA] px-2.5 py-2 text-xs"
+                            />
+                            <input
+                              type="text"
+                              value={m.institution}
+                              onChange={(e) =>
+                                setTeamMembers((prev) =>
+                                  prev.map((item, i) =>
+                                    i === idx ? { ...item, institution: e.target.value } : item
+                                  )
+                                )
+                              }
+                              placeholder="Sekolah / Kampus"
+                              className="rounded-lg border border-[#C5D3EA] px-2.5 py-2 text-xs"
+                            />
+                          </div>
+                        ))}
+                        {teamMembers.length < 3 && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setTeamMembers((prev) => [...prev, { name: '', institution: '' }])
+                            }
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[#0B7A6B] hover:underline cursor-pointer"
+                          >
+                            <Plus className="h-3.5 w-3.5" /> Tambah Anggota Ke-3
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Promo & Notes */}
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-extrabold text-[#0B2358]">
+                  Kode Promo (PEJUANG10 / GAGASIN5K)
+                </label>
+                <input
+                  type="text"
+                  value={promoCode}
+                  onChange={(e) => setPromoCode(e.target.value)}
+                  placeholder="Opsional"
+                  className="w-full rounded-xl border border-[#C5D3EA] bg-[#FAF8F3] px-3.5 py-2.5 text-sm font-bold uppercase focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-xs"
+                />
+                {calc.promoNote && (
+                  <span className="mt-1 inline-block text-[11px] font-bold text-[#0B7A6B]">
+                    ✓ {calc.promoNote}
+                  </span>
+                )}
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-extrabold text-[#0B2358]">
+                  Target Lomba / Catatan
+                </label>
+                <input
+                  type="text"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Contoh: Persiapan lomba esai UGM bulan depan"
+                  className="w-full rounded-xl border border-[#C5D3EA] bg-[#FAF8F3] px-3.5 py-2.5 text-sm font-medium focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-xs"
+                />
+              </div>
             </div>
           </div>
 
-          {/* Right: Live QRIS Card & Invoice Summary */}
-          <div className="space-y-5 lg:col-span-5">
+          {/* Right Column (Desktop) / Step 2 (Mobile): Live QRIS Card & Invoice Summary */}
+          <div className="space-y-5 lg:sticky lg:top-24 lg:col-span-5 lg:row-span-2">
             <QrisCard amount={calc.finalTotal} />
 
-            <div className="rounded-[22px] border border-[#D5DFEE] bg-white p-5">
+            <div className="rounded-[22px] border border-[#D5DFEE] bg-white p-4 sm:p-5">
               <h3 className="font-display text-sm font-extrabold text-[#0B2358] uppercase">
                 Rincian Tagihan
               </h3>
               <div className="mt-3 space-y-2 text-sm">
                 {calc.items.map((it) => (
-                  <div key={it.packageCode} className="flex justify-between text-[#43536B]">
+                  <div key={it.packageCode} className="flex justify-between gap-2 text-[#43536B]">
                     <span>{it.packageLabel}</span>
-                    <span className="font-bold text-[#0B2358]">{formatIDR(it.subtotal)}</span>
+                    <span className="shrink-0 font-bold text-[#0B2358]">{formatIDR(it.subtotal)}</span>
                   </div>
                 ))}
                 {calc.discountAmount > 0 && (
-                  <div className="flex justify-between font-bold text-[#0B7A6B]">
+                  <div className="flex justify-between gap-2 font-bold text-[#0B7A6B]">
                     <span>Diskon ({calc.promoApplied})</span>
-                    <span>-{formatIDR(calc.discountAmount)}</span>
+                    <span className="shrink-0">-{formatIDR(calc.discountAmount)}</span>
                   </div>
                 )}
                 <div className="flex justify-between border-t border-[#E6EEF9] pt-2.5 font-display text-lg font-black text-[#2563EB]">
@@ -798,10 +720,88 @@ export function OrdersPage() {
               </div>
             </div>
           </div>
+
+          {/* Step 2 (Desktop) / Step 3 (Mobile): Upload Bukti Pembayaran QRIS */}
+          <div className="rounded-[24px] border border-[#D5DFEE] bg-white p-4 sm:p-6 lg:col-span-7">
+            <h2 className="font-display text-base font-black text-[#0B2358] sm:text-lg">
+              2. Unggah Bukti Pembayaran QRIS
+            </h2>
+            <p className="mt-1 text-xs text-[#52627A]">
+              Setelah scan QRIS, unggah screenshot bukti berhasil agar Admin dapat meng-ACC akunmu.
+            </p>
+
+            <div className="mt-4">
+              {proofImageUrl ? (
+                <div className="flex flex-col items-center gap-4 rounded-2xl border border-[#D5DFEE] bg-[#FAF8F3] p-4 sm:flex-row">
+                  <img
+                    src={proofImageUrl}
+                    alt="Pratinjau bukti bayar"
+                    className="h-32 w-28 rounded-xl border border-[#D5DFEE] object-cover"
+                  />
+                  <div className="min-w-0 flex-1 text-center sm:text-left">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
+                      <Check className="h-3 w-3" /> Bukti Siap Dikirim
+                    </div>
+                    <div className="mt-1.5 truncate text-sm font-bold text-[#0B2358]">
+                      {proofFileName}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProofImageUrl('');
+                        setProofFileName('');
+                      }}
+                      className="mt-2 text-xs font-bold text-rose-600 hover:underline cursor-pointer"
+                    >
+                      Hapus &amp; ganti gambar
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#C5D3EA] bg-[#FAF8F3] p-6 text-center transition hover:border-[#2563EB] hover:bg-[#EBF2FF]/40 sm:p-7">
+                    <Upload className="h-8 w-8 text-[#2563EB]" />
+                    <span className="mt-2 font-display text-sm font-extrabold text-[#0B2358]">
+                      Klik untuk pilih foto bukti bayar QRIS
+                    </span>
+                    <span className="mt-0.5 text-xs text-[#52627A]">
+                      Format JPG, PNG, atau WEBP
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handleFileChange(e)}
+                      className="hidden"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProofImageUrl(DEMO_RECEIPT_SVG);
+                      setProofFileName(`bukti-qris-${Date.now().toString().slice(-4)}.png`);
+                    }}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#EBF2FF] px-3.5 py-2.5 text-xs font-extrabold text-[#1652D8] transition hover:bg-blue-100 cursor-pointer sm:w-auto sm:py-2"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                    Gunakan Contoh Struk QRIS Demo (tes cepat)
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={calc.finalTotal <= 0}
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#2563EB] px-4 py-3.5 text-sm font-black text-white shadow-lg shadow-blue-600/20 transition hover:bg-[#1652D8] disabled:opacity-50 cursor-pointer"
+            >
+              <QrCode className="h-4 w-4 shrink-0" />
+              Ajukan Langganan ({formatIDR(calc.finalTotal)})
+            </button>
+          </div>
         </form>
 
         {/* Order History */}
-        <div className="rounded-[24px] border border-[#D5DFEE] bg-white p-6">
+        <div className="rounded-[24px] border border-[#D5DFEE] bg-white p-4 sm:p-6">
           <h2 className="font-display text-lg font-black text-[#0B2358]">
             Riwayat Pengajuan &amp; Status ACC
           </h2>

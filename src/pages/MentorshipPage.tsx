@@ -111,10 +111,10 @@ export function MentorshipPage() {
             return (
               <div
                 key={prog.id}
-                className="rounded-[26px] border border-[#D5DFEE] bg-white p-6 shadow-xs"
+                className="rounded-[24px] border border-[#D5DFEE] bg-white p-4 shadow-xs sm:rounded-[26px] sm:p-6"
               >
                 {/* Header & Progress Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6EEF9] pb-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6EEF9] pb-4 sm:pb-5">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-full bg-[#E6F7F4] px-3 py-0.5 text-[11px] font-extrabold text-[#0B7A6B]">
@@ -124,12 +124,12 @@ export function MentorshipPage() {
                         Order: {prog.orderId}
                       </span>
                     </div>
-                    <h2 className="mt-2 font-display text-xl font-black text-[#0B2358]">
+                    <h2 className="mt-2 font-display text-lg font-black text-[#0B2358] sm:text-xl">
                       {prog.studentName} × {prog.mentorName}
                     </h2>
                   </div>
 
-                  <div className="w-full max-w-xs">
+                  <div className="w-full sm:max-w-xs">
                     <div className="flex justify-between text-xs font-extrabold">
                       <span className="text-[#52627A]">Progres Menuju Submission</span>
                       <span className="text-[#2563EB]">{pct}%</span>
@@ -223,7 +223,7 @@ export function MentorshipPage() {
                           }
                           className="w-full rounded-xl border border-[#C5D3EA] px-3 py-2 text-xs"
                         />
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                           <input
                             required
                             placeholder="Waktu (Contoh: 2027-01-10 19:30 WIB)"
@@ -317,7 +317,7 @@ export function MentorshipPage() {
                     {canManage && (
                       <form
                         onSubmit={(e) => handleAddMilestone(e, prog.id)}
-                        className="mt-4 flex flex-wrap gap-2 rounded-2xl border border-dashed border-[#C5D3EA] p-3.5"
+                        className="mt-4 flex flex-col gap-2 rounded-2xl border border-dashed border-[#C5D3EA] p-3.5 sm:flex-row sm:flex-wrap"
                       >
                         <input
                           required
@@ -329,7 +329,7 @@ export function MentorshipPage() {
                               [prog.id]: { ...mf, stepName: e.target.value },
                             }))
                           }
-                          className="min-w-44 flex-1 rounded-xl border border-[#C5D3EA] px-3 py-2 text-xs"
+                          className="w-full rounded-xl border border-[#C5D3EA] px-3 py-2 text-xs sm:min-w-44 sm:flex-1"
                         />
                         <input
                           type="date"
@@ -341,11 +341,11 @@ export function MentorshipPage() {
                               [prog.id]: { ...mf, targetDate: e.target.value },
                             }))
                           }
-                          className="rounded-xl border border-[#C5D3EA] px-3 py-2 text-xs"
+                          className="w-full rounded-xl border border-[#C5D3EA] px-3 py-2 text-xs sm:w-auto"
                         />
                         <button
                           type="submit"
-                          className="rounded-xl bg-[#2563EB] px-3.5 py-2 text-xs font-extrabold text-white cursor-pointer"
+                          className="w-full rounded-xl bg-[#2563EB] px-3.5 py-2 text-xs font-extrabold text-white cursor-pointer sm:w-auto"
                         >
                           + Tambah
                         </button>

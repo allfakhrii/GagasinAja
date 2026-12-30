@@ -63,49 +63,49 @@ export function DashboardPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             className={cn(
-              'rounded-[24px] p-6 text-white shadow-lg',
+              'rounded-[22px] p-5 text-white shadow-lg sm:rounded-[24px] sm:p-6',
               isLmsUnlocked
                 ? 'bg-gradient-to-r from-[#0B2358] via-[#1652D8] to-[#0B7A6B]'
                 : 'bg-gradient-to-r from-[#0B2358] to-[#1E3A8A]'
             )}
           >
-            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center md:gap-5">
               <div>
                 <span
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold',
+                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold sm:text-xs',
                     isLmsUnlocked ? 'bg-emerald-400/20 text-emerald-200' : 'bg-[#F5B71A]/20 text-[#F5B71A]'
                   )}
                 >
                   {isLmsUnlocked ? (
                     <>
-                      <CheckCircle2 className="h-3.5 w-3.5" /> AKSES LMS AKTIF &amp; TERVERIFIKASI
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> AKSES LMS AKTIF &amp; TERVERIFIKASI
                     </>
                   ) : (
                     <>
-                      <Lock className="h-3.5 w-3.5" /> AKSES LMS BELUM AKTIF
+                      <Lock className="h-3.5 w-3.5 shrink-0" /> AKSES LMS BELUM AKTIF
                     </>
                   )}
                 </span>
-                <h2 className="mt-3 font-display text-2xl font-black">
+                <h2 className="mt-2.5 font-display text-xl font-black sm:mt-3 sm:text-2xl">
                   {isLmsUnlocked
                     ? 'Siap Tuntaskan Karya Esai Juaramu!'
                     : pendingOrder
                     ? 'Bukti Pembayaran QRIS Sedang Diverifikasi Admin'
                     : 'Aktifkan Langgananmu via QRIS Sekarang'}
                 </h2>
-                <p className="mt-1.5 max-w-2xl text-sm text-blue-100">
+                <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-blue-100 sm:text-sm">
                   {isLmsUnlocked
                     ? `Paket aktif: ${activePackages.join(', ').replaceAll('_', ' ')}. Akses modul premium, ruang esai, timeline mentoring, dan room chat mentor sudah terbuka penuh.`
                     : pendingOrder
-                    ? `Pesanan ${pendingOrder.id} (${formatIDR(pendingOrder.totalAmount)}) sedang menunggu ACC Admin. Kamu juga bisa pindah peran ke Admin lewat tombol "Ganti Peran Demo" di pojok kanan atas untuk langsung mengetes proses ACC!`
+                    ? `Pesanan ${pendingOrder.id} (${formatIDR(pendingOrder.totalAmount)}) sedang menunggu ACC Admin. Kamu juga bisa pindah peran ke Admin lewat tombol "Demo" di pojok kanan atas untuk langsung mengetes proses ACC!`
                     : 'Pilih paket layanan mulai Rp20.000, bayar via QRIS, lalu upload bukti bayar agar Admin segera mengaktifkan ruang belajarmu.'}
                 </p>
               </div>
-              <div className="flex shrink-0 flex-wrap gap-2.5">
+              <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-2.5">
                 <Link
                   to="/orders"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#F5B71A] px-5 py-3 text-sm font-black text-[#0B2358] shadow-sm transition hover:bg-[#e8ab14]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F5B71A] px-5 py-3 text-sm font-black text-[#0B2358] shadow-sm transition hover:bg-[#e8ab14] sm:w-auto"
                 >
                   <QrCode className="h-4 w-4" />
                   {isLmsUnlocked ? 'Tambah Paket' : pendingOrder ? 'Lihat Status QRIS' : 'Bayar QRIS Sekarang'}
@@ -113,7 +113,7 @@ export function DashboardPage() {
                 {isLmsUnlocked && (
                   <Link
                     to="/chat"
-                    className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/25"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white/15 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/25 sm:w-auto"
                   >
                     <MessageCircle className="h-4 w-4" />
                     Chat Mentor
@@ -124,26 +124,26 @@ export function DashboardPage() {
           </motion.div>
 
           {/* Metrics Grid */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <SpotlightCard className="p-5">
-              <div className="flex items-center justify-between text-xs font-bold text-[#52627A]">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <SpotlightCard className="p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-[#52627A] sm:text-xs">
                 <span>Paket Aktif</span>
-                <ShieldCheck className="h-4 w-4 text-[#0B7A6B]" />
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#0B7A6B]" />
               </div>
-              <div className="mt-2 font-display text-3xl font-black text-[#0B2358]">
+              <div className="mt-2 font-display text-2xl font-black text-[#0B2358] sm:text-3xl">
                 {activePackages.length}
               </div>
-              <div className="mt-1 text-xs text-[#52627A]">
+              <div className="mt-1 text-[11px] text-[#52627A] sm:text-xs">
                 {myOrders.length} total pengajuan order
               </div>
             </SpotlightCard>
 
-            <SpotlightCard className="p-5">
-              <div className="flex items-center justify-between text-xs font-bold text-[#52627A]">
+            <SpotlightCard className="p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-[#52627A] sm:text-xs">
                 <span>Progress Timeline</span>
-                <CalendarClock className="h-4 w-4 text-[#2563EB]" />
+                <CalendarClock className="h-4 w-4 shrink-0 text-[#2563EB]" />
               </div>
-              <div className="mt-2 font-display text-3xl font-black text-[#2563EB]">
+              <div className="mt-2 font-display text-2xl font-black text-[#2563EB] sm:text-3xl">
                 {progressPct}%
               </div>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#EBF2FF]">
@@ -154,28 +154,28 @@ export function DashboardPage() {
               </div>
             </SpotlightCard>
 
-            <SpotlightCard className="p-5">
-              <div className="flex items-center justify-between text-xs font-bold text-[#52627A]">
+            <SpotlightCard className="p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-[#52627A] sm:text-xs">
                 <span>Draf Esai Dikirim</span>
-                <FileEdit className="h-4 w-4 text-[#F59E0B]" />
+                <FileEdit className="h-4 w-4 shrink-0 text-[#F59E0B]" />
               </div>
-              <div className="mt-2 font-display text-3xl font-black text-[#0B2358]">
+              <div className="mt-2 font-display text-2xl font-black text-[#0B2358] sm:text-3xl">
                 {mySubmissions.length}
               </div>
-              <div className="mt-1 text-xs text-[#52627A]">
+              <div className="mt-1 text-[11px] text-[#52627A] sm:text-xs">
                 {mySubmissions.reduce((acc, s) => acc + s.remainingRevisions, 0)} kuota revisi tersisa
               </div>
             </SpotlightCard>
 
-            <SpotlightCard className="p-5">
-              <div className="flex items-center justify-between text-xs font-bold text-[#52627A]">
-                <span>Lomba Di-Bookmark</span>
-                <Award className="h-4 w-4 text-[#F43F5E]" />
+            <SpotlightCard className="p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-[#52627A] sm:text-xs">
+                <span>Lomba Disimpan</span>
+                <Award className="h-4 w-4 shrink-0 text-[#F43F5E]" />
               </div>
-              <div className="mt-2 font-display text-3xl font-black text-[#0B2358]">
+              <div className="mt-2 font-display text-2xl font-black text-[#0B2358] sm:text-3xl">
                 {currentUser.bookmarkedCompetitionIds.length}
               </div>
-              <div className="mt-1 text-xs text-[#52627A]">
+              <div className="mt-1 text-[11px] text-[#52627A] sm:text-xs">
                 Dari {competitions.length} lomba terbuka
               </div>
             </SpotlightCard>
@@ -331,7 +331,7 @@ export function DashboardPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-[22px] border border-[#D5DFEE] bg-white p-6">
+            <div className="rounded-[22px] border border-[#D5DFEE] bg-white p-4 sm:p-6">
               <h3 className="font-display text-lg font-extrabold text-[#0B2358]">
                 Jadwal Mentoring Mendatang
               </h3>
@@ -340,8 +340,8 @@ export function DashboardPage() {
               ) : (
                 <div className="mt-4 space-y-3">
                   {upcomingSessions.map((ses) => (
-                    <div key={ses.id} className="rounded-xl border border-[#E6EEF9] bg-[#FAF8F3] p-4">
-                      <div className="flex items-center justify-between">
+                    <div key={ses.id} className="rounded-xl border border-[#E6EEF9] bg-[#FAF8F3] p-3.5 sm:p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
                         <span className="rounded-full bg-[#EBF2FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1652D8]">
                           Sesi #{ses.sessionNumber} • {ses.studentName}
                         </span>
@@ -424,62 +424,62 @@ export function DashboardPage() {
           </div>
         )}
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <SpotlightCard className="p-5">
-            <div className="flex items-center justify-between text-xs font-bold text-[#52627A]">
-              <span>Menunggu ACC QRIS</span>
-              <QrCode className="h-4 w-4 text-[#F43F5E]" />
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <SpotlightCard className="p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-[#52627A] sm:text-xs">
+              <span>Menunggu ACC</span>
+              <QrCode className="h-4 w-4 shrink-0 text-[#F43F5E]" />
             </div>
-            <div className="mt-2 font-display text-3xl font-black text-[#F43F5E]">
+            <div className="mt-2 font-display text-2xl font-black text-[#F43F5E] sm:text-3xl">
               {pendingOrdersCount}
             </div>
-            <Link to="/orders" className="mt-1 inline-block text-xs font-bold text-[#2563EB] hover:underline">
+            <Link to="/orders" className="mt-1 inline-block text-[11px] font-bold text-[#2563EB] hover:underline sm:text-xs">
               Buka Antrean ACC →
             </Link>
           </SpotlightCard>
 
-          <SpotlightCard className="p-5">
-            <div className="flex items-center justify-between text-xs font-bold text-[#52627A]">
-              <span>Pendapatan Tervalidasi</span>
-              <TrendingUp className="h-4 w-4 text-[#0B7A6B]" />
+          <SpotlightCard className="p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-[#52627A] sm:text-xs">
+              <span>Tervalidasi</span>
+              <TrendingUp className="h-4 w-4 shrink-0 text-[#0B7A6B]" />
             </div>
-            <div className="mt-2 font-display text-2xl font-black text-[#0B7A6B]">
+            <div className="mt-2 font-display text-lg font-black text-[#0B7A6B] sm:text-2xl">
               {formatIDR(totalRevenue)}
             </div>
-            <div className="mt-1 text-xs text-[#52627A]">
+            <div className="mt-1 text-[11px] text-[#52627A] sm:text-xs">
               {orders.filter((o) => o.paymentStatus === 'VERIFIED').length} transaksi ACC
             </div>
           </SpotlightCard>
 
-          <SpotlightCard className="p-5">
-            <div className="flex items-center justify-between text-xs font-bold text-[#52627A]">
+          <SpotlightCard className="p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-[#52627A] sm:text-xs">
               <span>Total Pengguna</span>
-              <Users className="h-4 w-4 text-[#2563EB]" />
+              <Users className="h-4 w-4 shrink-0 text-[#2563EB]" />
             </div>
-            <div className="mt-2 font-display text-3xl font-black text-[#0B2358]">
+            <div className="mt-2 font-display text-2xl font-black text-[#0B2358] sm:text-3xl">
               {users.length}
             </div>
-            <div className="mt-1 text-xs text-[#52627A]">
+            <div className="mt-1 text-[11px] text-[#52627A] sm:text-xs">
               {users.filter((u) => u.role === 'STUDENT').length} Student • {users.filter((u) => u.role === 'MENTOR').length} Mentor
             </div>
           </SpotlightCard>
 
-          <SpotlightCard className="p-5">
-            <div className="flex items-center justify-between text-xs font-bold text-[#52627A]">
-              <span>Lomba &amp; Modul Aktif</span>
-              <Award className="h-4 w-4 text-[#F59E0B]" />
+          <SpotlightCard className="p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-[#52627A] sm:text-xs">
+              <span>Lomba &amp; Modul</span>
+              <Award className="h-4 w-4 shrink-0 text-[#F59E0B]" />
             </div>
-            <div className="mt-2 font-display text-3xl font-black text-[#0B2358]">
+            <div className="mt-2 font-display text-2xl font-black text-[#0B2358] sm:text-3xl">
               {competitions.length + resources.length}
             </div>
-            <div className="mt-1 text-xs text-[#52627A]">
-              {competitions.length} Lomba • {resources.length} Modul/Template
+            <div className="mt-1 text-[11px] text-[#52627A] sm:text-xs">
+              {competitions.length} Lomba • {resources.length} Modul
             </div>
           </SpotlightCard>
         </div>
 
-        {/* User Management Table */}
-        <div className="rounded-[22px] border border-[#D5DFEE] bg-white p-6">
+        {/* User Management — Mobile Cards + Desktop Table */}
+        <div className="rounded-[22px] border border-[#D5DFEE] bg-white p-4 sm:p-6">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-display text-lg font-extrabold text-[#0B2358]">
@@ -487,10 +487,53 @@ export function DashboardPage() {
               </h3>
               <p className="text-xs text-[#52627A]">Kelola status aktif Student, Mentor, dan Admin.</p>
             </div>
-            <UserCheck className="h-5 w-5 text-[#2563EB]" />
+            <UserCheck className="h-5 w-5 shrink-0 text-[#2563EB]" />
           </div>
 
-          <div className="mt-4 overflow-x-auto">
+          {/* Mobile Card List */}
+          <div className="mt-4 space-y-2.5 md:hidden">
+            {users.map((u) => (
+              <div
+                key={u.id}
+                className="rounded-2xl border border-[#E6EEF9] bg-[#FAF8F3] p-3.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="truncate font-bold text-[#0B2358]">{u.fullName}</div>
+                    <div className="truncate text-xs text-[#52627A]">{u.email}</div>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-[#EBF2FF] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1652D8]">
+                    {u.role}
+                  </span>
+                </div>
+                <div className="mt-2 text-xs text-[#52627A]">
+                  {u.institution || u.adminDivision || (u.expertiseTags ? u.expertiseTags.slice(0, 2).join(', ') : '-')}
+                </div>
+                <div className="mt-3 flex items-center justify-between border-t border-[#E6EEF9] pt-2.5">
+                  <span
+                    className={cn(
+                      'rounded-full px-2.5 py-0.5 text-[11px] font-extrabold',
+                      u.isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'
+                    )}
+                  >
+                    {u.isActive ? 'Aktif' : 'Nonaktif'}
+                  </span>
+                  {u.id !== currentUser.id && (
+                    <button
+                      type="button"
+                      onClick={() => toggleUserActive(u.id)}
+                      className="rounded-lg border border-[#D5DFEE] bg-white px-3 py-1.5 text-xs font-bold text-[#0B2358] transition hover:bg-[#F2F5FA] cursor-pointer"
+                    >
+                      {u.isActive ? 'Nonaktifkan' : 'Aktifkan'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="mt-4 hidden overflow-x-auto md:block">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-[#E6EEF9] text-xs font-extrabold text-[#52627A] uppercase">
                 <tr>

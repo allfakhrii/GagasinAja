@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   Check,
+  ChevronLeft,
   Edit3,
   Hash,
   MessageCircle,
@@ -43,6 +44,7 @@ export function ChatPage() {
   }, [currentUser, chatRooms, activePackages, isLmsUnlocked]);
 
   const [selectedRoomId, setSelectedRoomId] = useState<string>('');
+  const [mobileShowChat, setMobileShowChat] = useState<boolean>(false);
   const activeRoom =
     accessibleRooms.find((r) => r.id === selectedRoomId) || accessibleRooms[0] || null;
 
@@ -85,13 +87,21 @@ export function ChatPage() {
       title="Room Chat Mentor & Forum Kelas LMS"
       subtitle="Terpusat di dalam Gagasin.Aja LMS — tanpa perlu pindah grup eksternal."
     >
-      <div className="grid h-[72vh] min-h-[520px] overflow-hidden rounded-[26px] border border-[#D5DFEE] bg-white shadow-sm lg:grid-cols-12">
-        {/* Rooms List */}
-        <aside className="flex flex-col border-b border-[#E6EEF9] bg-[#FAF8F3] lg:col-span-4 lg:border-r lg:border-b-0">
+      <div className="flex h-[calc(100dvh-11.5rem)] min-h-[460px] w-full max-w-full flex-col overflow-hidden rounded-[22px] border border-[#D5DFEE] bg-white shadow-sm sm:h-[72vh] sm:min-h-[520px] sm:rounded-[26px] lg:grid lg:grid-cols-12">
+        {/* Rooms List (Full screen on mobile when !mobileShowChat, sidebar on desktop) */}
+        <aside
+          className={cn(
+            'min-h-0 min-w-0 w-full flex-1 flex-col border-b border-[#E6EEF9] bg-[#FAF8F3] lg:col-span-4 lg:flex lg:border-r lg:border-b-0',
+            mobileShowChat ? 'hidden' : 'flex'
+          )}
+        >
           <div className="border-b border-[#E6EEF9] px-4 py-3.5">
             <div className="font-display text-sm font-extrabold text-[#0B2358]">
               Daftar Ruang Diskusi ({accessibleRooms.length})
             </div>
+            <p className="mt-0.5 text-[11px] text-[#52627A] lg:hidden">
+              Ketuk ruang diskusi untuk membuka percakapan
+            </p>
           </div>
           <div className="flex-1 space-y-1.5 overflow-y-auto p-3">
             {accessibleRooms.map((room) => {
@@ -101,7 +111,10 @@ export function ChatPage() {
                 <button
                   key={room.id}
                   type="button"
-                  onClick={() => setSelectedRoomId(room.id)}
+                  onClick={() => {
+                    setSelectedRoomId(room.id);
+                    setMobileShowChat(true);
+                  }}
                   className={cn(
                     'flex w-full items-start gap-3 rounded-2xl p-3.5 text-left transition cursor-pointer',
                     isSelected
@@ -150,23 +163,40 @@ export function ChatPage() {
           </div>
         </aside>
 
-        {/* Active Chat Thread */}
-        <section className="flex flex-col lg:col-span-8">
+        {/* Active Chat Thread (Full screen on mobile when mobileShowChat, main pane on desktop) */}
+        <section
+          className={cn(
+            'min-h-0 min-w-0 w-full flex-1 flex-col lg:col-span-8 lg:flex',
+            mobileShowChat ? 'flex' : 'hidden'
+          )}
+        >
           {activeRoom ? (
             <>
-              <div className="flex items-center justify-between border-b border-[#E6EEF9] bg-white px-5 py-4">
-                <div>
-                  <h2 className="font-display text-base font-black text-[#0B2358]">
-                    {activeRoom.roomName}
-                  </h2>
-                  <p className="text-xs text-[#52627A]">{activeRoom.description}</p>
+              <div className="flex min-w-0 items-center justify-between gap-2 border-b border-[#E6EEF9] bg-white px-3.5 py-3 sm:px-5 sm:py-4">
+                <div className="flex min-w-0 flex-1 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setMobileShowChat(false)}
+                    className="inline-flex shrink-0 items-center justify-center rounded-xl border border-[#D5DFEE] bg-[#FAF8F3] p-1.5 text-[#0B2358] hover:bg-[#EBF2FF] lg:hidden cursor-pointer"
+                    aria-label="Kembali ke daftar ruang diskusi"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="truncate font-display text-sm font-black text-[#0B2358] sm:text-base">
+                      {activeRoom.roomName}
+                    </h2>
+                    <p className="truncate text-[11px] text-[#52627A] sm:text-xs">
+                      {activeRoom.description}
+                    </p>
+                  </div>
                 </div>
-                <span className="hidden rounded-full bg-[#E6F7F4] px-3 py-1 text-[11px] font-extrabold text-[#0B7A6B] sm:inline-block">
+                <span className="hidden shrink-0 rounded-full bg-[#E6F7F4] px-3 py-1 text-[11px] font-extrabold text-[#0B7A6B] sm:inline-block">
                   AKTIF
                 </span>
               </div>
 
-              <div className="flex-1 space-y-3.5 overflow-y-auto bg-[#FAF8F3]/60 p-5">
+              <div className="min-w-0 flex-1 space-y-3.5 overflow-x-hidden overflow-y-auto bg-[#FAF8F3]/60 p-3.5 sm:p-5">
                 {roomMessages.map((msg) => {
                   const isMine = msg.senderId === currentUser.id;
                   const canDelete = isMine || currentUser.role === 'ADMIN';
@@ -193,30 +223,30 @@ export function ChatPage() {
 
                       <div
                         className={cn(
-                          'group relative max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-xs',
+                          'group relative max-w-[85%] break-words [overflow-wrap:anywhere] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-xs sm:px-4 sm:py-3',
                           isMine
                             ? 'rounded-tr-sm bg-[#2563EB] text-white'
                             : 'rounded-tl-sm border border-[#D5DFEE] bg-white text-[#0B2358]'
                         )}
                       >
                         {editingMsgId === msg.id ? (
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1.5">
                             <input
                               value={editingText}
                               onChange={(e) => setEditingText(e.target.value)}
-                              className="rounded-lg bg-white px-2.5 py-1 text-xs text-[#0B2358]"
+                              className="min-w-0 flex-1 rounded-lg bg-white px-2.5 py-1 text-xs text-[#0B2358]"
                             />
                             <button
                               type="button"
                               onClick={() => handleSaveEdit(msg.id)}
-                              className="rounded-lg bg-emerald-500 p-1.5 text-white cursor-pointer"
+                              className="shrink-0 rounded-lg bg-emerald-500 p-1.5 text-white cursor-pointer"
                             >
                               <Check className="h-3.5 w-3.5" />
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditingMsgId(null)}
-                              className="rounded-lg bg-white/20 p-1.5 text-white cursor-pointer"
+                              className="shrink-0 rounded-lg bg-white/20 p-1.5 text-white cursor-pointer"
                             >
                               <X className="h-3.5 w-3.5" />
                             </button>
@@ -269,20 +299,24 @@ export function ChatPage() {
                 })}
               </div>
 
-              <form onSubmit={handleSend} className="flex items-center gap-2.5 border-t border-[#E6EEF9] bg-white p-3.5">
+              <form
+                onSubmit={handleSend}
+                className="flex w-full min-w-0 items-center gap-2 border-t border-[#E6EEF9] bg-white p-2.5 sm:gap-2.5 sm:p-3.5"
+              >
                 <input
                   type="text"
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="Tulis pesan diskusi atau pertanyaan untuk mentor..."
-                  className="flex-1 rounded-xl border border-[#C5D3EA] bg-[#FAF8F3] px-4 py-2.5 text-sm focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  placeholder="Tulis pesan untuk mentor..."
+                  className="w-0 min-w-0 flex-1 rounded-xl border border-[#C5D3EA] bg-[#FAF8F3] px-3.5 py-2.5 text-base focus:border-[#2563EB] focus:bg-white focus:outline-none sm:px-4 sm:text-sm"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1652D8] cursor-pointer"
+                  className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-3.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1652D8] cursor-pointer sm:h-auto sm:px-5 sm:py-2.5"
+                  aria-label="Kirim pesan"
                 >
                   <Send className="h-4 w-4" />
-                  Kirim
+                  <span className="hidden sm:inline">Kirim</span>
                 </button>
               </form>
             </>

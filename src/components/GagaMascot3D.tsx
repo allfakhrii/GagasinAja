@@ -128,12 +128,13 @@ export function GagaMascot3D({
   useEffect(() => {
     const popIn = window.setTimeout(() => {
       setShowSurprisePop(true);
+      const isMobile = window.innerWidth < 1024;
       confetti({
-        particleCount: 28,
+        particleCount: isMobile ? 20 : 28,
         spread: 58,
         startVelocity: 26,
         scalar: 0.78,
-        origin: { x: 0.76, y: 0.38 },
+        origin: { x: isMobile ? 0.5 : 0.76, y: isMobile ? 0.62 : 0.38 },
         colors: ['#2563EB', '#14B8A6', '#F5B71A', '#F43F5E'],
       });
     }, 360);
@@ -610,8 +611,8 @@ export function GagaMascot3D({
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry) return;
-      const w = Math.max(260, entry.contentRect.width);
-      const h = Math.max(260, entry.contentRect.height);
+      const w = Math.max(220, entry.contentRect.width);
+      const h = Math.max(220, entry.contentRect.height);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -748,7 +749,9 @@ export function GagaMascot3D({
   const handlePointerDown: React.PointerEventHandler<HTMLDivElement> = (e) => {
     dragStateRef.current.dragging = true;
     dragStateRef.current.lastX = e.clientX;
-    (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
+    if (e.pointerType === 'mouse') {
+      (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
+    }
   };
 
   const handlePointerMove: React.PointerEventHandler<HTMLDivElement> = (e) => {
@@ -797,7 +800,7 @@ export function GagaMascot3D({
             transition={{ type: 'spring', stiffness: 420, damping: 18 }}
             onClick={() => setShowSurprisePop(false)}
             className={cn(
-              'pointer-events-auto absolute top-3 left-2 z-20 cursor-pointer rounded-[20px_20px_20px_6px] px-4 py-2.5 sm:top-5 sm:left-4',
+              'pointer-events-auto absolute top-2 left-2 z-20 max-w-[calc(100%-1rem)] cursor-pointer rounded-[20px_20px_20px_6px] px-3.5 py-2 sm:top-5 sm:left-4 sm:px-4 sm:py-2.5',
               isDark
                 ? 'border border-white/25 bg-[#0B2358]/85 text-white shadow-xl backdrop-blur-xl'
                 : 'liquid-glass-island'
@@ -834,6 +837,7 @@ export function GagaMascot3D({
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
         onPointerLeave={() => {
           dragStateRef.current.dragging = false;
           dragStateRef.current.pointerX = 0;
@@ -841,12 +845,12 @@ export function GagaMascot3D({
         }}
         onClick={triggerJumpAndQuote}
         className={cn(
-          'relative z-10 w-full cursor-grab select-none active:cursor-grabbing',
+          'relative z-10 w-full touch-pan-y cursor-grab select-none active:cursor-grabbing',
           compact
             ? showNotice
-              ? 'h-[270px] max-w-[360px] sm:h-[310px] xl:h-[340px]'
-              : 'h-[310px] max-w-[400px] sm:h-[360px] xl:h-[400px]'
-            : 'h-[350px] max-w-[440px] sm:h-[410px]'
+              ? 'h-[240px] max-w-[320px] sm:h-[310px] sm:max-w-[360px] xl:h-[340px]'
+              : 'h-[260px] max-w-[340px] sm:h-[360px] sm:max-w-[400px] xl:h-[400px]'
+            : 'h-[275px] max-w-[340px] sm:h-[380px] sm:max-w-[440px] lg:h-[410px]'
         )}
         title="Klik untuk menyapa Gaga!"
       />
